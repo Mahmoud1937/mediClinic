@@ -1,0 +1,35 @@
+export const clinicNavigation = [
+  { id: 'dashboard', label: 'Dashboard', labelAr: 'لوحة التحكم', icon: 'home' },
+  { id: 'front-desk', label: 'Front desk', labelAr: 'الاستقبال', items: [
+    { id: 'appointments', label: 'Appointments', labelAr: 'المواعيد', icon: 'calendar' },
+    { id: 'visits', label: 'Visits', labelAr: 'الزيارات', icon: 'activity' },
+    { id: 'patients', label: 'Patients', labelAr: 'المرضى', icon: 'users' },
+    { id: 'messages', label: 'Patient messages', labelAr: 'رسائل المرضى', icon: 'mail' },
+  ] },
+  { id: 'billing', label: 'Billing', labelAr: 'الفوترة', items: [
+    { id: 'financial', label: 'Financial overview', labelAr: 'النظرة المالية', icon: 'chart' },
+    { id: 'invoices', label: 'Invoices', labelAr: 'الفواتير', icon: 'receipt' },
+    { id: 'payments', label: 'Payments', labelAr: 'المدفوعات', icon: 'wallet' },
+    { id: 'installments', label: 'Installments', labelAr: 'الأقساط', icon: 'layers' },
+    { id: 'refunds', label: 'Refunds', labelAr: 'الاستردادات', icon: 'undo' },
+  ] },
+  { id: 'administration', label: 'Administration', labelAr: 'الإدارة', items: [
+    { id: 'profile', label: 'Clinic profile', labelAr: 'ملف العيادة', icon: 'building' },
+    { id: 'checklist', label: 'Setup checklist', labelAr: 'قائمة الإعداد', icon: 'checklist', runningOnly: true },
+    { id: 'branches', label: 'Branches', labelAr: 'الفروع', icon: 'branches', runningOnly: true },
+    { id: 'accounts', label: 'Users', labelAr: 'المستخدمون', icon: 'accounts', runningOnly: true },
+    { id: 'staff', label: 'Staff assignments', labelAr: 'توزيع الموظفين', icon: 'staff', runningOnly: true },
+    { id: 'roles', label: 'Roles and permissions', labelAr: 'الأدوار والصلاحيات', icon: 'roles', runningOnly: true },
+    { id: 'doctors', label: 'Doctors', labelAr: 'الأطباء', icon: 'doctors', runningOnly: true },
+    { id: 'specialties', label: 'Specialties', labelAr: 'التخصصات', icon: 'specialties', runningOnly: true },
+    { id: 'audit', label: 'Audit log', labelAr: 'سجل المراجعة', icon: 'audit', runningOnly: true },
+  ] },
+  { id: 'configuration', label: 'Configuration', labelAr: 'الإعدادات', runningOnly: true, items: [
+    { id: 'schedules', label: 'Doctor schedules', labelAr: 'جداول الأطباء', icon: 'schedules', runningOnly: true },
+    { id: 'visit-types', label: 'Visit types', labelAr: 'أنواع الزيارات', icon: 'visitTypes', runningOnly: true },
+    { id: 'services', label: 'Services and prices', labelAr: 'الخدمات والأسعار', icon: 'services', runningOnly: true },
+    { id: 'hours', label: 'Scheduling settings', labelAr: 'إعدادات الجدولة', icon: 'hours', runningOnly: true },
+    { id: 'booking', label: 'Online booking', labelAr: 'الحجز الإلكتروني', icon: 'booking', runningOnly: true },
+    { id: 'insurance', label: 'Insurance companies', labelAr: 'شركات التأمين', icon: 'insurance', runningOnly: true },
+  ] },
+]

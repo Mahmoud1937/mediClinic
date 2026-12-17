@@ -27,9 +27,23 @@ npm run preview
 - i18next / react-i18next with English and Arabic resource folders.
 - Lucide icons and React Hot Toast.
 
-The application currently renders an empty workspace. Feature folders remain empty while the backend API contracts and UI are being prepared.
+The application includes the authentication screens and clinic overview components, with local design previews while backend API contracts are being prepared.
+
+## Clinic overview
+
+- `/clinic/overview`: new clinic setup.
+- `/clinic/overview/setup`: setup in progress.
+- `/clinic/overview/running`: compact setup checklist for a running clinic.
+
+The shared clinic layout includes the sidebar, top bar, language switch, theme switch and search. Setup cards accept completion IDs and action callbacks; the preview routes display step information and do not save setup data to a backend. The collapsed sidebar and mobile layouts use the same components.
+
+The Figma references are in `docs/figma/clinic-overview-setup`, and resolved design tokens are in `src/shared/styles/clinic-tokens.css`.
+
+For browser checks, run Vite and Chrome with a debugging port (`9223` by default), then run `node scripts/verify-clinic.mjs`. The check covers the three setup states, static asset geometry, search, keyboard shortcut, dependency locking, dialogs, sidebar collapse, theme, RTL, and mobile overflow. Screenshots are saved in the system temporary directory.
 
 ## API configuration
+
+The Appointments module is available from the sidebar or `/clinic/appointments`, with list/calendar views, booking, details and action dialogs. It uses persistent local sample data; no backend writes or external messages are sent. See `docs/figma/appointments/README.md` for routes and verification.
 
 Copy `.env.example` to `.env.local`, then set `VITE_API_BASE_URL` to the mediClinic backend URL once available. Restart Vite after changing environment variables.
 
