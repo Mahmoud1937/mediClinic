@@ -1,3 +1,4 @@
+import SignOutButton from '../auth/components/SignOutButton'
 import { useState } from 'react'
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -5,11 +6,14 @@ import ClinicLayout from '../../layout/ClinicLayout'
 import ClinicDialog from '../../shared/components/ClinicDialog'
 import { clinicNavigation } from '../../sidebar/clinicNavigation'
 import { doctors, isValidDate, referenceDate } from './constants/appointments'
-import AppointmentsProvider from './context/AppointmentsProvider'
+import useAppointmentsQuery from './hooks/useAppointmentsQuery'
+import AppointmentSkeleton from './components/AppointmentSkeleton'
+import QueryErrorState from '../../shared/components/QueryErrorState'
 import './styles/appointments.css'
 
 function AppointmentsWorkspace() {
   const { i18n } = useTranslation()
+  const records = useAppointmentsQuery()
   const navigate = useNavigate()
   const location = useLocation()
   const [params] = useSearchParams()
@@ -20,15 +24,19 @@ function AppointmentsWorkspace() {
   const [dialog,setDialog] = useState(null)
   const [notificationCount,setNotificationCount] = useState(3)
   function onNavigate(id) {
+    if(id==='visits')return navigate('/clinic/visits')
+    if(id==='doctors')return navigate('/clinic/doctors')
+    if(id==='specialties')return navigate('/clinic/specialties')
     if(id==='dashboard')return navigate('/clinic/overview')
+    if(id==='profile')return navigate('/clinic/profile')
     if(id==='appointments')return navigate('/clinic/appointments')
     if(id==='checklist')return navigate('/clinic/overview/setup')
     const item=clinicNavigation.flatMap(group=>group.items??[group]).find(item=>item.id===id)
     setDialog({title:arabic?item.labelAr:item.label,body:arabic?'لا توجد بيانات للعرض بعد.':'No data to display yet.'})
   }
-  return <ClinicLayout activeItem="appointments" pageTitle={arabic?'المواعيد':'Appointments'} searchLabel={arabic?'ابحث عن مريض':'Search appointments'} arabic={arabic} onToggleLanguage={()=>i18n.changeLanguage(arabic?'en':'ar')} running search={search} onSearchChange={setSearch} onNavigate={onNavigate} notificationCount={notificationCount} onNotifications={()=>{setNotificationCount(0);setDialog({title:arabic?'الإشعارات':'Notifications',body:arabic?'لا توجد إشعارات جديدة.':'No new notifications.'})}} onAccount={()=>setDialog({title:arabic?'حسابي':'My account',body:'Clinic Admin · Al Noor Medical Group'})}>
-    <div className="appointments-workspace"><Outlet context={{arabic,date,setDate,branch,setBranch,search,setSearch,location}}/></div>
-    {dialog&&<ClinicDialog title={dialog.title} onClose={()=>setDialog(null)} closeLabel={arabic?'إغلاق':'Close'}><p>{dialog.body}</p></ClinicDialog>}
+  return <ClinicLayout activeItem="appointments" pageTitle={arabic?'المواعيد':'Appointments'} searchLabel={arabic?'ابحث عن مريض':'Search appointments'} arabic={arabic} onToggleLanguage={()=>i18n.changeLanguage(arabic?'en':'ar')} running search={search} onSearchChange={setSearch} onNavigate={onNavigate} notificationCount={notificationCount} onNotifications={()=>{setNotificationCount(0);setDialog({title:arabic?'الإشعارات':'Notifications',body:arabic?'لا توجد إشعارات جديدة.':'No new notifications.'})}} onAccount={()=>setDialog({account:true,title:arabic?'حسابي':'My account',body:'Clinic Admin · Al Noor Medical Group'})}>
+    <div className="appointments-workspace"><>{records.isPending ? <AppointmentSkeleton arabic={arabic} /> : records.isError ? <QueryErrorState error={records.error} onRetry={() => records.refetch()} /> : <Outlet context={{arabic,date,setDate,branch,setBranch,search,setSearch,location}}/>}</></div>
+    {dialog&&<ClinicDialog title={dialog.title} onClose={()=>setDialog(null)} closeLabel={arabic?'إغلاق':'Close'}><p>{dialog.body}</p>{dialog.account && <SignOutButton />}</ClinicDialog>}
   </ClinicLayout>
 }
-export default function AppointmentsScreen(){return <AppointmentsProvider><AppointmentsWorkspace/></AppointmentsProvider>}
+export default function AppointmentsScreen(){return <AppointmentsWorkspace/>}

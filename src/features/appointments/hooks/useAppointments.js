@@ -1,3 +1,5 @@
-import { useContext } from 'react'
-import { AppointmentsContext } from '../context/AppointmentsContext'
-export default function useAppointments() { return useContext(AppointmentsContext) }
+import useAppointmentsQuery from './useAppointmentsQuery'
+export default function useAppointments() {
+  const query = useAppointmentsQuery()
+  return { ...query, appointments: query.data?.appointments ?? [], patients: query.data?.patients ?? [] }
+}

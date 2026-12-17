@@ -104,7 +104,7 @@ export default function ClinicSelect({ options = [], value, defaultValue, onChan
     <select ref={native} className="clinic-select-native" aria-hidden="true" tabIndex={-1} name={name} value={selectedValue} required={required} disabled={disabled} onChange={event => { if (value === undefined) setInternalValue(event.target.value); setInvalid(false); onChange?.(event) }} onInvalid={event => { event.preventDefault(); setInvalid(true); trigger.current.focus(); show() }}>
       {items.map(item => <option key={item.value} value={item.value} disabled={item.disabled}>{item.label}</option>)}
     </select>
-    <button {...props} ref={trigger} id={controlId} type="button" className="clinic-select-trigger" role="combobox" aria-haspopup="listbox" aria-expanded={open && !disabled} aria-controls={open ? menuId : undefined} aria-activedescendant={open ? `${menuId}-${active}` : undefined} aria-required={required || undefined} aria-invalid={invalid || undefined} disabled={disabled} onClick={() => open ? setOpen(false) : show()} onKeyDown={keyDown}>
+    <button {...props} ref={trigger} id={controlId} type="button" className="clinic-select-trigger" role="combobox" aria-haspopup="listbox" aria-expanded={open && !disabled} aria-controls={open ? menuId : undefined} aria-activedescendant={open ? `${menuId}-${active}` : undefined} aria-required={required || undefined} aria-invalid={invalid || props['aria-invalid'] || undefined} disabled={disabled} onClick={() => open ? setOpen(false) : show()} onKeyDown={keyDown}>
       <span>{items[selectedIndex]?.label ?? ''}</span>{indicator ?? <ClinicIcon name="down" />}
     </button>
     {open && !disabled && portalTarget && createPortal(<div ref={menu} className="clinic-select-menu" style={position}>

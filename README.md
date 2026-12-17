@@ -55,3 +55,7 @@ Copy `.env.example` to `.env.local`, then set `VITE_API_BASE_URL` to the mediCli
 - `src/localization/`: language provider and English/Arabic resources.
 - `src/layout/`, `src/navbar/`, `src/sidebar/`: reserved layout directories.
 - `src/assets/` and `public/`: application assets.
+
+## Clinic profile
+
+Open `/clinic/profile` from Administration or the Clinic profile setup step. The feature follows the admin-dashboard folders: `pages`, `components`, `hooks`, `services`, `schema`, `constants`, and `styles`. Editing, logo upload/removal, validation, local persistence, change history, RTL and mobile layouts are included. Figma state previews and the data boundary are documented in [Clinic Profile](docs/figma/clinic-profile/README.md).

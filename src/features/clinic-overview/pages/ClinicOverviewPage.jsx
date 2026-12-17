@@ -1,3 +1,4 @@
+import SignOutButton from '../../auth/components/SignOutButton'
 import { useState } from 'react'
 import { useLocation, useMatches, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -6,7 +7,7 @@ import ClinicDialog from '../../../shared/components/ClinicDialog'
 import { clinicNavigation } from '../../../sidebar/clinicNavigation'
 import SetupCard from '../components/SetupCard'
 import OverviewNavigation from '../components/OverviewNavigation'
-import { setupPresets, setupSteps } from '../constants/setupSteps'
+import { setupPresets } from '../constants/setupSteps'
 
 export default function ClinicOverviewPage() {
   const { i18n } = useTranslation()
@@ -18,14 +19,17 @@ export default function ClinicOverviewPage() {
   const [dialog, setDialog] = useState(null)
   const [notificationsRead, setNotificationsRead] = useState(false)
   const completedIds = location.state?.completedIds ?? setupPresets[variant]
-  const selectStep = step => setDialog({ title: arabic ? step.titleAr : step.title, body: arabic ? step.descriptionAr : step.description })
+  const selectStep = step => step.id === 'doctors' ? navigate('/clinic/doctors') : step.id === 'specialties' ? navigate('/clinic/specialties') : step.id === 'profile' ? navigate('/clinic/profile') : setDialog({ title: arabic ? step.titleAr : step.title, body: arabic ? step.descriptionAr : step.description })
   const openChecklist = () => navigate('/clinic/overview/setup', { state: { completedIds } })
   const openNotifications = () => { setNotificationsRead(true); setDialog({ title: arabic ? 'الإشعارات' : 'Notifications', body: arabic ? 'لا توجد إشعارات جديدة.' : 'No new notifications.' }) }
-  const openAccount = () => setDialog({ title: arabic ? 'حسابي' : 'My account', body: arabic ? 'مدير العيادة · مجموعة النور الطبية' : 'Clinic Admin · Al Noor Medical Group' })
+  const openAccount = () => setDialog({ account: true, title: arabic ? 'حسابي' : 'My account', body: arabic ? 'مدير العيادة · مجموعة النور الطبية' : 'Clinic Admin · Al Noor Medical Group' })
   function onNavigate(id) {
+    if(id==='visits')return navigate('/clinic/visits')
+    if(id==='doctors')return navigate('/clinic/doctors')
+    if(id==='specialties')return navigate('/clinic/specialties')
     if (id === 'dashboard') return navigate('/clinic/overview')
     if (id === 'appointments') return navigate('/clinic/appointments')
-    if (id === 'profile') return selectStep(setupSteps[0])
+    if (id === 'profile') return navigate('/clinic/profile')
     if (id === 'checklist') return openChecklist()
     const item = clinicNavigation.flatMap(group => group.items ?? [group]).find(item => item.id === id)
     setDialog({ title: arabic ? item.labelAr : item.label, body: arabic ? 'لا توجد بيانات للعرض بعد.' : 'No data to display yet.' })
@@ -34,6 +38,6 @@ export default function ClinicOverviewPage() {
     <div className="clinic-page-header"><h1>{arabic ? 'نظرة عامة على العيادة' : 'Clinic overview'}</h1><p>{arabic ? 'مجموعة النور الطبية · جميع الفروع · اليوم' : 'Al Noor Medical Group · all your branches · today'}</p></div>
     <OverviewNavigation arabic={arabic} />
     <SetupCard completedIds={completedIds} compact={variant === 'running'} arabic={arabic} search={search} onStepSelect={selectStep} onOpenChecklist={openChecklist} />
-    {dialog && <ClinicDialog title={dialog.title} onClose={() => setDialog(null)} closeLabel={arabic ? 'إغلاق' : 'Close'}><p>{dialog.body}</p></ClinicDialog>}
+    {dialog && <ClinicDialog title={dialog.title} onClose={() => setDialog(null)} closeLabel={arabic ? 'إغلاق' : 'Close'}><p>{dialog.body}</p>{dialog.account && <SignOutButton />}</ClinicDialog>}
   </ClinicLayout>
 }

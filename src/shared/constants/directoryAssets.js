@@ -1,0 +1,40 @@
+const sources=import.meta.glob('../../assets/doctors/*.svg',{eager:true,import:'default'})
+const asset=name=>sources[`../../assets/doctors/${name}`]
+export const directoryAssets={
+  empty:asset("aa017774d4741b54.svg"),
+  sort:asset("b3c17bc1cb734dff.svg"),
+  plus:asset("3131e4dbda9253f1.svg"),
+  plusSmall:asset("4587129f0aa8acee.svg"),
+  specialties:asset("9f9fcb2feaea19ef.svg"),
+  search:asset("f6b92c026b6c1e83.svg"),
+  down:asset("05111629041cc66d.svg"),
+  close:asset("ef8ea5b207a8fba3.svg"),
+  award:asset("10242d7f669a4b06.svg"),
+  pin:asset("81dcc6b75666b1ba.svg"),
+  mail:asset("61b9eeb41e8572da.svg"),
+  edit:asset("fd52c9e22a9abac6.svg"),
+  power:asset("c0cd924a2b33ad22.svg"),
+  steth:asset("240855c780049d7e.svg"),
+  file:asset("4ccad74fc09166c3.svg"),
+  layers:asset("4e2ab9380223a4a6.svg"),
+  clock:asset("6c61b8e29637e3d3.svg"),
+  chevron:asset("e503d59994c04ca8.svg"),
+  timer:asset("22a907b909d885dc.svg"),
+  tag:asset("983b6312f040a572.svg"),
+  editSmall:asset("529d8cf55eb9d4a6.svg"),
+  delete:asset("5250d3b51f4ced85.svg"),
+  goodDot:asset("96232c348fbbcb6a.svg"),
+  neutralDot:asset("39fd61589d590f79.svg"),
+  info:asset("bddeeeffa2fc65a6.svg"),
+  warning:asset("e237b08cb1e5b082.svg"),
+  check:asset("91d6ba3824af78b1.svg"),
+  statLayers:asset("d2c21169d74c2562.svg"),
+  statTag:asset("8e1860df59e4043b.svg"),
+  statDoctor:asset("57fa284b613f0fca.svg"),
+  brand:asset("dd0a652310ba9495.svg")
+}
+export const directoryNavigationAssets={
+ doctors:asset('903b5826afe27384.svg'),branches:asset('21def856093d1d2f.svg'),roles:asset('5e5ef77b29402417.svg'),
+ schedules:asset('9d223e5416121101.svg'),'visit-types':asset('5b26f034ba9b5e6c.svg'),services:asset('8789a9e4d473423c.svg'),
+ hours:asset('73a1d47447cb0e98.svg'),booking:asset('bdc07f71a5625fb1.svg'),
+}
