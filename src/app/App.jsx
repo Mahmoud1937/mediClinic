@@ -4,13 +4,14 @@ import LanguageProvider from '../localization/LanguageProvider'
 import queryClient from './queryClient'
 import router from './router'
 import AuthProvider from '../features/auth/context/AuthProvider'
+import BranchProvider from '../features/auth/context/BranchProvider'
 import { Toaster } from 'react-hot-toast'
 
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <AuthProvider><RouterProvider router={router} /><Toaster position="top-right" /></AuthProvider>
+        <AuthProvider><BranchProvider><RouterProvider router={router} /><Toaster position="top-right" /></BranchProvider></AuthProvider>
       </LanguageProvider>
     </QueryClientProvider>
   )

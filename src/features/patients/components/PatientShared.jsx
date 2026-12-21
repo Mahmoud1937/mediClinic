@@ -1,0 +1,4 @@
+import PatientIcon from './PatientIcon'
+export function PatientBadge({children,tone='neutral'}){return <span className={`patient-badge patient-badge-${tone}`}>{children}</span>}
+export function PatientCard({title,description,icon,action,children}){return <section className="patient-card"><header>{icon&&<i><PatientIcon name={icon}/></i>}<div><h2>{title}</h2>{description&&<p>{description}</p>}</div>{action}</header><div className="patient-card-body">{children}</div></section>}
+export function PatientTable({columns,rows,empty}){return <div className="directory-table-scroll"><table className="directory-table patient-table"><thead><tr>{columns.map((column,index)=><th scope="col" key={index}>{column}</th>)}</tr></thead><tbody>{rows.map((row,index)=><tr key={row.id??index}>{row.cells.map((cell,index)=><td key={index}>{cell}</td>)}</tr>)}</tbody></table>{!rows.length&&<p className="patient-empty-inline">{empty}</p>}</div>}

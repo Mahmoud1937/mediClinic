@@ -24,9 +24,13 @@ function AppointmentsWorkspace() {
   const [dialog,setDialog] = useState(null)
   const [notificationCount,setNotificationCount] = useState(3)
   function onNavigate(id) {
+    if(id==='patients')return navigate('/clinic/patients')
+    if(id==='accounts')return navigate('/clinic/users')
+    if(id==='roles')return navigate('/clinic/roles')
     if(id==='visits')return navigate('/clinic/visits')
     if(id==='doctors')return navigate('/clinic/doctors')
     if(id==='specialties')return navigate('/clinic/specialties')
+    if(id==='branches')return navigate('/clinic/branches')
     if(id==='dashboard')return navigate('/clinic/overview')
     if(id==='profile')return navigate('/clinic/profile')
     if(id==='appointments')return navigate('/clinic/appointments')

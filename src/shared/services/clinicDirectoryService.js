@@ -1,3 +1,6 @@
+import {hydrateStaff} from '../../features/staff/constants/staffData'
+import {hydrateBranches,syncStaffBranches} from '../../features/branches/constants/branchesData'
+import {permissionCatalog} from '../../features/staff/constants/permissionCatalog'
 import AppError from '../utils/AppError'
 import { getSessionSnapshot, requirePermission } from '../../features/auth/utils/authSession'
 import { initialDirectory } from '../constants/clinicDirectoryData'
@@ -12,20 +15,36 @@ function storageKey() {
   if(!clinicId)throw new AppError('unauthorized')
   return 'clinic-directory-preview-v1:'+clinicId
 }
+function withBranches(directory) {
+  hydrateBranches(directory)
+  syncStaffBranches(directory)
+  return directory
+}
 function read() {
   let value
   try { value=localStorage.getItem(storageKey()) } catch(error){ if(error instanceof AppError)throw error; throw new AppError('storage') }
-  if(!value)return structuredClone(initialDirectory)
+  if(!value)return withBranches(hydrateStaff(structuredClone(initialDirectory),permissionCatalog))
   try {
     const data=JSON.parse(value)
     if(!Array.isArray(data.users)||!Array.isArray(data.doctors)||!Array.isArray(data.specialties))throw new Error()
     if(!data.doctors.every(doctor=>doctor.id&&Array.isArray(doctor.education)&&Array.isArray(doctor.experience)&&Array.isArray(doctor.history)&&data.users.some(user=>user.id===doctor.userId)&&data.specialties.some(item=>item.id===doctor.specialtyId)))throw new Error()
-    return data
+    return withBranches(hydrateStaff(data,permissionCatalog))
   }catch{throw new AppError('corruptData')}
 }
 export async function getClinicDirectory() {
-  if(requirePermission(PERMISSIONS.doctorsRead)&&requirePermission(PERMISSIONS.specialtiesRead))throw new AppError(getSessionSnapshot()?'forbidden':'unauthorized')
+  if([PERMISSIONS.doctorsRead,PERMISSIONS.specialtiesRead,PERMISSIONS.usersRead,PERMISSIONS.rolesRead].every(permission=>requirePermission(permission)))throw new AppError(getSessionSnapshot()?'forbidden':'unauthorized')
   return read()
+}
+// Self-service branch summary; it does not require staff-directory browsing permission.
+export async function getOwnBranchAccess() {
+  const session=getSessionSnapshot()
+  if(!session || session.expiresAt<=Date.now())throw new AppError('unauthorized')
+  const directory=read(), user=directory.users.find(item=>item.id===session.user.id)
+  const role=session.user.role?.replace(/[\s_-]/g,'').toLowerCase()
+  const clinicWide=['clinicowner','clinicadmin'].includes(role)||session.user.permissions.includes('clinic.access_all_branches')
+  if(!clinicWide && (!user?.isActive || !directory.roles.find(role=>role.id===user.roleId)?.isActive))throw new AppError('forbidden')
+  return directory.branches.filter(branch=>branch.isActive&&(clinicWide||user.branches.includes(branch.name)))
+    .map(({id,name,nameAr,address})=>({id,name,nameAr,address}))
 }
 let queue=Promise.resolve()
 export function updateClinicDirectory(permission, apply) {
@@ -36,6 +55,7 @@ export function updateClinicDirectory(permission, apply) {
       requireDirectoryPermission(permission)
       const directory=read()
       const result=apply(directory)
+      syncStaffBranches(directory)
       try{localStorage.setItem(key,JSON.stringify(directory))}catch{throw new AppError('storage')}
       return {directory,result}
     }

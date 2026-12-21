@@ -13,7 +13,16 @@ async function previewAccount() {
 export async function login(values) {
   const account = await previewAccount()
   const password = updatedPassword ?? account.password
-  if (![account.email, exampleEmail].includes(values.email.toLowerCase()) || values.password !== password) throw new AppError('credentials')
+  if (![account.email, exampleEmail].includes(values.email.toLowerCase())) {
+    if(!(import.meta.env.DEV || import.meta.env.VITE_ENABLE_PREVIEW === 'true'))throw new AppError('previewDisabled')
+    const {staffPreviewAccounts}=await import('../constants/staffPreviewAccounts')
+    const staff=staffPreviewAccounts.find(item=>item.email===values.email.toLowerCase()&&item.password===values.password)
+    if(!staff)throw new AppError('credentials')
+    const {password: previewPassword,...user}=staff
+    void previewPassword
+    return {mode:'preview',expiresAt:Date.now()+(values.remember?7*24:8)*60*60*1000,user:{...user,clinicId:'clinic-al-noor'}}
+  }
+  if(values.password!==password)throw new AppError('credentials')
   return {
     mode: 'preview', expiresAt: Date.now() + (values.remember ? 7 * 24 : 8) * 60 * 60 * 1000,
     user: { id: 'preview-clinic-admin', clinicId: 'clinic-al-noor', name: 'Rana Adel', role: 'ClinicAdmin', email: values.email, permissions: [...previewPermissions] },

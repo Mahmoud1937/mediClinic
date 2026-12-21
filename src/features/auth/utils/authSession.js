@@ -21,6 +21,21 @@ function readStoredSession() {
           item.visitsPermissionsVersion=1
           try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the migrated local preview in memory. */ }
         }
+        if(item.user.role==='ClinicAdmin'&&!item.staffPermissionsVersion){
+          item.user.permissions=[...new Set([...item.user.permissions,PERMISSIONS.usersRead,PERMISSIONS.usersCreate,PERMISSIONS.usersUpdate,PERMISSIONS.usersDeactivate,PERMISSIONS.rolesRead,PERMISSIONS.rolesManage,PERMISSIONS.staffAssign])]
+          item.staffPermissionsVersion=1
+          try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the migrated local preview in memory. */ }
+        }
+        if(item.user.role==='ClinicAdmin'&&!item.branchesPermissionsVersion){
+          item.user.permissions=[...new Set([...item.user.permissions,PERMISSIONS.branchesRead,PERMISSIONS.branchesCreate,PERMISSIONS.branchesUpdate,PERMISSIONS.branchesManageHours])]
+          item.branchesPermissionsVersion=1
+          try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the migrated local preview in memory. */ }
+        }
+        if(!item.patientsPermissionsVersion){
+          const grants=item.user.role==='ClinicAdmin'||item.user.role==='ClinicOwner'?[PERMISSIONS.patientsRead,PERMISSIONS.patientsUpdate,PERMISSIONS.patientsArchive,PERMISSIONS.patientsContacts]:item.user.role==='Receptionist'?[PERMISSIONS.patientsRead,PERMISSIONS.patientsUpdate,PERMISSIONS.patientsContacts]:item.user.role==='Doctor'?[PERMISSIONS.patientsRead,PERMISSIONS.patientsUpdate]:[]
+          item.user.permissions=[...new Set([...item.user.permissions,...grants])];item.patientsPermissionsVersion=1
+          try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the preview session in memory. */ }
+        }
         return item
       }
     } catch { /* Ignore expired or invalid preview sessions. */ }

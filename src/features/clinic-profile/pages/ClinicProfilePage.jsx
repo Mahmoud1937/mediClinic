@@ -42,7 +42,7 @@ export default function ClinicProfilePage() {
     }, { replace: true })
   }
   function onNavigate(id) {
-    const routes = { visits:'/clinic/visits', doctors:'/clinic/doctors', specialties:'/clinic/specialties', dashboard: '/clinic/overview', appointments: '/clinic/appointments', checklist: '/clinic/overview/setup', profile: '/clinic/profile' }
+    const routes = { patients:'/clinic/patients',branches:'/clinic/branches', accounts:'/clinic/users', roles:'/clinic/roles', visits:'/clinic/visits', doctors:'/clinic/doctors', specialties:'/clinic/specialties', dashboard: '/clinic/overview', appointments: '/clinic/appointments', checklist: '/clinic/overview/setup', profile: '/clinic/profile' }
     if (routes[id]) return navigate(routes[id])
     const item = clinicNavigation.flatMap(group => group.items ?? [group]).find(item => item.id === id)
     if (item) setDialog({ title: arabic ? item.labelAr : item.label, body: arabic ? 'لا توجد بيانات للعرض بعد.' : 'No data to display yet.' })

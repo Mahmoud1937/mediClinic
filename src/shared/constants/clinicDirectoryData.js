@@ -21,7 +21,14 @@ const rows = [
   ['tarek-aziz','Dr. Tarek Aziz','د. طارق عزيز','ent','Specialist','','EMS-41071',['Northgate']],
   ['youssef-amin','Dr. Youssef Amin','د. يوسف أمين','ortho-d','Consultant','Lecturer','EMS-40523',['Northgate']],
 ]
+export const seedBranches = [
+  {id:'branch-downtown',name:'Downtown',nameAr:'وسط البلد',code:'DT',address:'',phone:'',managerId:'user-hesham-fathy',isActive:true,createdAt:'2025-11-12T09:00:00.000Z',history:[]},
+  {id:'branch-northgate',name:'Northgate',nameAr:'الشمال',code:'NG',address:'',phone:'',managerId:'',isActive:true,createdAt:'2025-11-12T09:00:00.000Z',history:[]},
+  {id:'branch-riverside',name:'Riverside',nameAr:'الكورنيش',code:'RS',address:'',phone:'',managerId:'',isActive:true,createdAt:'2025-11-12T09:00:00.000Z',history:[]},
+  {id:'branch-old-town',name:'Old Town',nameAr:'البلد القديمة',code:'OT',address:'',phone:'',managerId:'',isActive:false,createdAt:'2025-11-12T09:00:00.000Z',history:[]},
+]
 export const initialDirectory = {
+  branches: seedBranches,
   specialties: catalog.map(([id,name,nameAr,code,serviceCount],index)=>({id,name,nameAr,code,serviceCount,isEnabled:index<8})),
   users: [...rows.map(([id,name,nameAr,,,,,branches])=>({id:'user-'+id,name,nameAr,email:id.replace('-','.')+'@alnoor.example',role:'Doctor',isActive:true,branches})),
     {id:'user-eman',name:'Dr. Eman Soliman',nameAr:'د. إيمان سليمان',email:'eman.soliman@alnoor.example',role:'Doctor',isActive:true,branches:['Downtown']},

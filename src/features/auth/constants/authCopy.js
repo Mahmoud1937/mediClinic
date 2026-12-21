@@ -1,4 +1,4 @@
-export const exampleEmail = 'sara.admin@clinic.com';
+export const exampleEmail = 'msaad@gmail.com';
 export const authCopy = {
   en: {
     brandTitle: ['Your clinic.', 'One connected workspace.'],
@@ -24,7 +24,7 @@ export const authCopy = {
     otherEmail: 'Use a different email', show: 'Show password', hide: 'Hide password',
     mismatch: 'The passwords must match.', close: 'Close',
     footer: ['Privacy', 'Terms', 'Help center'],
-    footerBody: ['This local preview uses example data. Form entries stay in this browser tab.', 'This is a demonstration of the Clinic interface.', 'Use sara.admin@clinic.com to explore the sign-in and reset screens. Your Clinic Admin can help with a real work account.'],
+    footerBody: ['This local preview uses example data. Form entries stay in this browser tab.', 'This is a demonstration of the Clinic interface.', 'Use msaad1937@gmail.com to explore the sign-in and reset screens. Your Clinic Admin can help with a real work account.'],
   },
   ar: {
     brandTitle: ['مساحة عمل هادئة واحدة لكل فرع ولكل دور.'],
@@ -44,6 +44,6 @@ export const authCopy = {
     adminBody: 'يدير مدير العيادة حسابات وكلمات مرور الفريق. تواصل معه لإعادة تعيين كلمة مرور هذا الحساب.',
     otherEmail: 'استخدام بريد آخر', show: 'إظهار كلمة المرور', hide: 'إخفاء كلمة المرور', mismatch: 'كلمتا المرور غير متطابقتين.', close: 'إغلاق',
     footer: ['الخصوصية', 'الشروط', 'مركز المساعدة'],
-    footerBody: ['بيانات ومعاينات محلية داخل علامة تبويب المتصفح.', 'هذه معاينة لواجهة كلينك.', 'جرّب sara.admin@clinic.com لعرض الدخول والاستعادة. تواصل مع مدير العيادة بخصوص حساب العمل.'],
+    footerBody: ['بيانات ومعاينات محلية داخل علامة تبويب المتصفح.', 'هذه معاينة لواجهة كلينك.', 'جرّب msaad1937@gmail.com لعرض الدخول والاستعادة. تواصل مع مدير العيادة بخصوص حساب العمل.'],
   },
 };

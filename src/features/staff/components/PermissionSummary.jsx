@@ -1,0 +1,2 @@
+import {permissionModules} from '../constants/permissionCatalog'
+export default function PermissionSummary({permissions,t}){return permissions.length?<div className="staff-permission-summary">{permissionModules.filter(module=>module.permissions.some(code=>permissions.includes(code))).map(module=><section key={module.id}><h3>{module.id.replaceAll('_',' ').toUpperCase()}</h3>{module.permissions.filter(code=>permissions.includes(code)).map(code=><code key={code}>{code}</code>)}</section>)}</div>:<p className="directory-muted">{t('noPermissions')}</p>}

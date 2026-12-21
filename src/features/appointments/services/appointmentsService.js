@@ -1,7 +1,8 @@
 import {readEncounterRecords as readRecords,mutateEncounterRecords as mutateRecords} from '../../../shared/services/encounterRepository'
 import {createVisitFromAppointment} from '../../visits/utils/createVisit'
 import { doctors, isSlotAvailable } from '../constants/appointments'
-import { createBookingSchema, createAppointmentActionSchema } from '../schema/appointmentSchema'
+import {archivedPatient,sourceVisits,patientTreatmentPlans,insuranceDetails} from '../constants/bookingOptions'
+import { createBookingSchema, createAppointmentActionSchema, createInsuranceSchema } from '../schema/appointmentSchema'
 import { getSessionSnapshot, requirePermission } from '../../auth/utils/authSession'
 import { PERMISSIONS } from '../../auth/constants/permissionCodes'
 import AppError from '../../../shared/utils/AppError'
@@ -35,10 +36,19 @@ export async function bookAppointment({ values: rawValues, register }) {
       records.patients.push(patient)
     }
     if (!patient) throw new AppError('patient', { patientId: 'patient' })
+    if(archivedPatient(patient))throw new AppError('patientArchived',{patientId:'patientArchived'})
+    const sourceField=values.visitType==='Consultation'?'sourceExaminationId':values.visitType==='Follow-up'?'sourceVisitId':null
+    if(sourceField&&!sourceVisits(records,{...values,patientId:patient.id},values.visitType==='Consultation').some(visit=>visit.id===values[sourceField]))throw new AppError(values.visitType==='Consultation'?'sourceExamination':'sourceVisit',{[sourceField]:values.visitType==='Consultation'?'sourceExamination':'sourceVisit'})
+    if(values.visitType==='Follow-up'&&values.treatmentPlanId&&!patientTreatmentPlans(records,patient.id).some(plan=>plan.id===values.treatmentPlanId))throw new AppError('treatmentPlan',{treatmentPlanId:'treatmentPlan'})
     const item = {
       id: crypto.randomUUID(), patientId: patient.id, doctorId: values.doctorId,
       date: values.bookingDate, time: values.time, duration, visitType: values.visitType,
       source: 'Reception', payer: values.payer, service: values.service, notes: values.notes,
+      insuranceCompany:values.payer==='Insurance'?values.insuranceCompany:null,
+      insuranceApproval:values.payer==='Insurance'?values.insuranceApproval:null,
+      sourceExaminationId:values.visitType==='Consultation'?values.sourceExaminationId:null,
+      sourceVisitId:values.visitType==='Follow-up'?values.sourceVisitId:null,
+      treatmentPlanId:values.visitType==='Follow-up'?values.treatmentPlanId||null:null,
       status: 'confirmed', visit: null, history: [history('Confirmed', 'Booked at reception')],
       messages: [{ title: 'Booking confirmed', channel: 'SMS', status: 'Queued', recipient: patient.phone, text: `Your appointment is confirmed for ${values.bookingDate} at ${values.time}.`, at: new Date().toISOString() }],
     }
@@ -86,6 +96,18 @@ export async function performAppointmentAction({ id, action, values: rawValues }
         text: action === 'reschedule' ? `Your appointment was rescheduled to ${date} at ${time}.` : action === 'approve' ? 'Your appointment has been confirmed.' : 'Your appointment has been cancelled.',
       })
     }
+    return item
+  })
+}
+
+export async function updateAppointmentInsurance({id,values:rawValues}){
+  const values=createInsuranceSchema().parse(rawValues)
+  return mutateRecords(PERMISSIONS.appointmentsUpdate,records=>{
+    const item=records.appointments.find(item=>item.id===id)
+    if(!item)throw new AppError('unavailable')
+    if(!insuranceDetails(item).insured)throw new AppError('transition')
+    item.insuranceCompany=values.insuranceCompany;item.insuranceApproval=values.insuranceApproval
+    item.history.push(history('Insurance approval updated',values.insuranceCompany+' · '+values.insuranceApproval))
     return item
   })
 }

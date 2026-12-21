@@ -1,2 +1,2 @@
 import {z} from 'zod'
-export function createSpecialtySchema(t){return z.object({specialtyId:z.string().min(1,t('choose'))})}
+export function createSpecialtySchema(t){return z.object({specialtyId:z.string().default(''),isNew:z.boolean().default(false),name:z.string().trim().max(150).default(''),nameAr:z.string().trim().max(150).default(''),code:z.string().trim().max(20).regex(/^[A-Za-z0-9-]*$/,t('codeError')).default('')}).superRefine((values,ctx)=>{if(values.isNew&&!values.name)ctx.addIssue({code:'custom',path:['name'],message:t('required')});if(!values.isNew&&!values.specialtyId)ctx.addIssue({code:'custom',path:['specialtyId'],message:t('choose')})})}

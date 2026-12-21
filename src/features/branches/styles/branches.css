@@ -1,0 +1,71 @@
+/* Branches module. Reuses directory.css (cards, tables, hero, tabs, dialogs); only branch-specific pieces live here. */
+.branch-icon { flex:none; }
+.branch-card { display:grid; gap:16px; align-content:start; }
+.branch-card-action { margin-inline-start:auto; flex:none; }
+.branch-card .doctor-icon-tile { color:var(--pri); }
+.doctor-profile-side { display:grid; gap:20px; min-width:0; }
+.branch-avatar { color:var(--pri); }
+.branch-back { display:inline-block; margin-bottom:12px; text-decoration:none; font-size:14px; }
+.branch-span { grid-column:1/-1; }
+.branch-num { text-align:end; font-variant-numeric:tabular-nums; }
+.branch-phone { white-space:nowrap; }
+.branch-table small,.directory-table td small { display:block; color:var(--ink2); font-size:12px; line-height:18px; }
+.branch-table .directory-text-link { text-decoration:none; }
+.branch-table .directory-text-link:hover { text-decoration:underline; }
+.branch-warn-badge { display:inline-flex; align-items:center; padding:2px 10px; border-radius:12px; background:var(--warn-w); color:var(--ink); font-size:12px; line-height:20px; font-weight:500; white-space:nowrap; }
+.branch-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.branch-empty { border:1px solid var(--line); border-radius:var(--r-lg,12px); background:var(--surf); text-align:center; }
+
+.branch-skeleton { display:grid; gap:12px; }
+.branch-skeleton span { display:block; height:56px; border-radius:var(--r-md); background:linear-gradient(90deg,var(--surf2),var(--line),var(--surf2)); background-size:200% 100%; animation:branch-shimmer 1.4s linear infinite; }
+@keyframes branch-shimmer { to { background-position:-200% 0; } }
+@media(prefers-reduced-motion:reduce){ .branch-skeleton span { animation:none; } }
+
+.branch-person,.branch-team li { display:flex; align-items:center; gap:12px; }
+.branch-person small { display:block; color:var(--ink2); font-size:13px; }
+.branch-initials { display:inline-flex; align-items:center; justify-content:center; flex:none; width:36px; height:36px; border-radius:50%; background:var(--pri-w); color:var(--pri); font-size:13px; font-weight:600; }
+.branch-team { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.branch-mgr { margin-inline-start:8px; padding:1px 8px; border-radius:10px; background:var(--pri-w); color:var(--pri); font-size:12px; font-style:normal; font-weight:500; }
+
+.branch-appointments { display:grid; margin:0; padding:0; list-style:none; }
+.branch-appointments li { display:grid; grid-template-columns:48px minmax(0,1fr) auto auto; align-items:center; gap:12px; padding-block:10px; }
+.branch-appointments li+li { border-top:1px solid var(--line); }
+.branch-appointments small { display:block; color:var(--ink2); font-size:12px; }
+.branch-date { display:flex; flex-direction:column; align-items:center; padding:4px 0; border-radius:10px; background:var(--surf2); line-height:1.1; }
+.branch-date small { text-transform:uppercase; font-size:11px; }
+.branch-status { display:inline-flex; padding:2px 10px; border-radius:12px; font-size:12px; line-height:20px; font-weight:500; background:var(--neu-w); color:var(--ink2); white-space:nowrap; }
+.branch-status-confirmed { background:var(--good-w); color:var(--ink); }
+.branch-status-pending,.branch-status-reschedule { background:var(--warn-w); color:var(--ink); }
+
+.branch-hours-list { display:grid; margin:0; padding:0; list-style:none; }
+.branch-hours-list li { display:flex; justify-content:space-between; gap:12px; padding:8px 10px; border-radius:8px; font-size:14px; }
+.branch-hours-list li.is-today { background:var(--pri-w); font-weight:600; }
+.branch-hours-list em { margin-inline-start:8px; padding:1px 8px; border-radius:10px; background:var(--pri); color:#fff; font-size:11px; font-style:normal; font-weight:500; }
+
+.branch-week { display:grid; margin:0; padding:0; list-style:none; }
+.branch-week li { display:grid; grid-template-columns:120px minmax(0,1fr) auto; align-items:center; gap:12px; padding-block:12px; }
+.branch-week li+li { border-top:1px solid var(--line); }
+.branch-ranges { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.branch-range { display:inline-flex; align-items:center; gap:2px; padding:2px 4px 2px 12px; border-radius:20px; background:var(--pri-w); color:var(--pri); font-size:14px; font-weight:500; }
+[dir=rtl] .branch-range { padding:2px 12px 2px 4px; }
+.branch-range.is-inactive { background:var(--neu-w); color:var(--ink2); text-decoration:line-through; }
+.branch-range button { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer; }
+.branch-range button:hover { background:rgba(0,0,0,.06); }
+
+.branch-day-chips { display:flex; flex-wrap:wrap; gap:8px; margin-block:6px; }
+.branch-days { margin:0 0 16px; padding:0; border:0; }
+.branch-days legend { margin-bottom:4px; font-size:14px; font-weight:500; }
+.branch-day-chips button { min-width:56px; padding:8px 12px; border:1px solid var(--line); border-radius:20px; background:var(--surf); color:var(--ink2); font:inherit; font-size:13px; cursor:pointer; }
+.branch-day-chips button.is-on { border-color:var(--pri); background:var(--pri-w); color:var(--pri); font-weight:600; }
+.branch-switch { display:flex; align-items:flex-start; gap:12px; margin-top:16px; cursor:pointer; }
+.branch-switch input { margin-top:3px; width:18px; height:18px; accent-color:var(--pri); }
+.branch-switch small { display:block; color:var(--ink2); font-size:12px; }
+
+.branch-impact { margin-block:12px 4px; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; }
+.branch-impact-list { display:grid; gap:6px; margin:8px 0; padding:0; list-style:none; }
+.branch-impact-list li { display:flex; justify-content:space-between; gap:12px; padding:8px 12px; border-radius:8px; background:var(--surf2); font-size:13px; }
+.branch-show-all { margin-top:8px; }
+
+:focus-visible.branch-day-chips button,.branch-range button:focus-visible,.branch-day-chips button:focus-visible { outline:2px solid var(--pri); outline-offset:2px; }
+@media(max-width:1000px){ .branch-week li { grid-template-columns:90px minmax(0,1fr) auto; } }
+@media(max-width:520px){ .branch-appointments li { grid-template-columns:48px minmax(0,1fr); } .branch-appointments li>:nth-child(n+3) { grid-column:2; justify-self:start; } .branch-week li { grid-template-columns:1fr auto; } .branch-week li>strong { grid-column:1/-1; } }

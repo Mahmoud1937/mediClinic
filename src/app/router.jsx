@@ -9,7 +9,18 @@ import ClinicOverviewPage from '../features/clinic-overview/pages/ClinicOverview
 
 const router = createBrowserRouter([
   { index: true, element: <Navigate to={authPaths.login} replace /> },
+  {path:'/auth/select-branch',lazy:async()=>({Component:(await import('../features/auth/pages/SelectBranchPage')).default})},
   { Component: ProtectedRoute, children: [
+  {path:'/clinic/patients',handle:{permissions:[PERMISSIONS.patientsRead]},lazy:async()=>({Component:(await import('../features/patients/pages/PatientsListPage')).default})},
+  {path:'/clinic/patients/new',handle:{permissions:[PERMISSIONS.patientsRead,PERMISSIONS.patientsCreate]},lazy:async()=>({Component:(await import('../features/patients/pages/PatientsListPage')).default})},
+  {path:'/clinic/patients/:patientId/:tab?',handle:{permissions:[PERMISSIONS.patientsRead]},lazy:async()=>({Component:(await import('../features/patients/pages/PatientDetailsPage')).default})},
+  {path:'/clinic/users',handle:{permissions:[PERMISSIONS.usersRead]},lazy:async()=>({Component:(await import('../features/staff/pages/UsersListPage')).default})},
+  {path:'/clinic/users/new',handle:{permissions:[PERMISSIONS.usersRead,PERMISSIONS.usersCreate]},lazy:async()=>({Component:(await import('../features/staff/pages/UsersListPage')).default})},
+  {path:'/clinic/users/:userId',handle:{permissions:[PERMISSIONS.usersRead]},lazy:async()=>({Component:(await import('../features/staff/pages/UserDetailsPage')).default})},
+  {path:'/clinic/roles',handle:{permissions:[PERMISSIONS.rolesRead]},lazy:async()=>({Component:(await import('../features/staff/pages/RolesListPage')).default})},
+  {path:'/clinic/roles/new',handle:{permissions:[PERMISSIONS.rolesRead,PERMISSIONS.rolesManage]},lazy:async()=>({Component:(await import('../features/staff/pages/RolesListPage')).default})},
+  {path:'/clinic/roles/:roleId',handle:{permissions:[PERMISSIONS.rolesRead]},lazy:async()=>({Component:(await import('../features/staff/pages/RoleDetailsPage')).default})},
+
   { path: '/clinic/overview', Component: ClinicOverviewPage, handle: { permissions: [PERMISSIONS.overview], setupVariant: 'new' } },
   { path: '/clinic/overview/setup', Component: ClinicOverviewPage, handle: { permissions: [PERMISSIONS.overview], setupVariant: 'progress' } },
   { path: '/clinic/overview/running', Component: ClinicOverviewPage, handle: { permissions: [PERMISSIONS.overview], setupVariant: 'running' } },
@@ -22,6 +33,8 @@ const router = createBrowserRouter([
   { path:'/clinic/doctors', handle:{permissions:[PERMISSIONS.doctorsRead]}, lazy:async()=>({Component:(await import('../features/doctors/pages/DoctorsListPage')).default}) },
   { path:'/clinic/doctors/new', handle:{permissions:[PERMISSIONS.doctorsRead,PERMISSIONS.doctorsCreate]}, lazy:async()=>({Component:(await import('../features/doctors/pages/DoctorsListPage')).default}) },
   { path:'/clinic/doctors/:doctorId/:tab?', handle:{permissions:[PERMISSIONS.doctorsRead]}, lazy:async()=>({Component:(await import('../features/doctors/pages/DoctorProfilePage')).default}) },
+  { path:'/clinic/branches', handle:{permissions:[PERMISSIONS.branchesRead]}, lazy:async()=>({Component:(await import('../features/branches/pages/BranchesListPage')).default}) },
+  { path:'/clinic/branches/:branchId/:tab?', handle:{permissions:[PERMISSIONS.branchesRead]}, lazy:async()=>({Component:(await import('../features/branches/pages/BranchDetailsPage')).default}) },
   { path:'/clinic/specialties', handle:{permissions:[PERMISSIONS.specialtiesRead]}, lazy:async()=>({Component:(await import('../features/specialties/pages/SpecialtiesPage')).default}) },
   { path: '/clinic/profile', handle: { permissions: [PERMISSIONS.profileRead] }, lazy: async () => ({ Component: (await import('../features/clinic-profile/pages/ClinicProfilePage')).default }) },
   { path: '/clinic/appointments', handle: { permissions: [PERMISSIONS.appointmentsRead] }, lazy: async () => ({ Component: (await import('../features/appointments/AppointmentsScreen')).default }), children: [

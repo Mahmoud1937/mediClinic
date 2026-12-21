@@ -19,14 +19,18 @@ export default function ClinicOverviewPage() {
   const [dialog, setDialog] = useState(null)
   const [notificationsRead, setNotificationsRead] = useState(false)
   const completedIds = location.state?.completedIds ?? setupPresets[variant]
-  const selectStep = step => step.id === 'doctors' ? navigate('/clinic/doctors') : step.id === 'specialties' ? navigate('/clinic/specialties') : step.id === 'profile' ? navigate('/clinic/profile') : setDialog({ title: arabic ? step.titleAr : step.title, body: arabic ? step.descriptionAr : step.description })
+  const selectStep = step => step.id === 'doctors' ? navigate('/clinic/doctors') : step.id === 'specialties' ? navigate('/clinic/specialties') : step.id === 'profile' ? navigate('/clinic/profile') : step.id === 'branch' ? navigate('/clinic/branches') : setDialog({ title: arabic ? step.titleAr : step.title, body: arabic ? step.descriptionAr : step.description })
   const openChecklist = () => navigate('/clinic/overview/setup', { state: { completedIds } })
   const openNotifications = () => { setNotificationsRead(true); setDialog({ title: arabic ? 'الإشعارات' : 'Notifications', body: arabic ? 'لا توجد إشعارات جديدة.' : 'No new notifications.' }) }
   const openAccount = () => setDialog({ account: true, title: arabic ? 'حسابي' : 'My account', body: arabic ? 'مدير العيادة · مجموعة النور الطبية' : 'Clinic Admin · Al Noor Medical Group' })
   function onNavigate(id) {
+    if(id==='patients')return navigate('/clinic/patients')
+    if(id==='accounts')return navigate('/clinic/users')
+    if(id==='roles')return navigate('/clinic/roles')
     if(id==='visits')return navigate('/clinic/visits')
     if(id==='doctors')return navigate('/clinic/doctors')
     if(id==='specialties')return navigate('/clinic/specialties')
+    if(id==='branches')return navigate('/clinic/branches')
     if (id === 'dashboard') return navigate('/clinic/overview')
     if (id === 'appointments') return navigate('/clinic/appointments')
     if (id === 'profile') return navigate('/clinic/profile')

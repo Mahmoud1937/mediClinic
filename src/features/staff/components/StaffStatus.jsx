@@ -1,0 +1,1 @@
+export default function StaffStatus({active,children,info=false}){return <span className={`staff-status${info?' staff-status-info':active?' staff-status-active':''}`}>{active&&!info&&<i/>}{children}</span>}

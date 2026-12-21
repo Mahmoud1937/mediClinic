@@ -220,3 +220,25 @@
 @media(max-width:800px) { .appointments-page-actions { flex-wrap: wrap; }.appointment-week-toolbar { flex-direction: column; align-items: stretch; }.appointment-calendar-date strong { font-size: 14px; }.appointment-week-strip { gap: 0; }.appointment-week-strip small { font-size: 10px; }.appointment-filter-controls { grid-template-columns: 1fr; }.appointment-filter-controls > * { grid-column: auto; grid-row: auto!important; }.appointment-stat { padding: 12px; }.appointment-stat p { font-size: 11px; }.appointment-profile-main { padding-inline: 14px; }.appointment-profile-avatar { width: 72px; height: 72px; margin-top: -44px; border-radius: 22px; }.appointment-profile-actions { margin-inline-start: 0; }.appointment-profile-info { flex-basis: calc(100% - 90px); }.appointment-profile-meta { margin-top: 12px; }.appointment-definition-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.appointment-card > header { flex-wrap: wrap; }.appointment-card > header > .clinic-button { margin-inline-start: 44px; }.appointment-form-grid { gap: 16px 12px; }.appointment-drawer { width: calc(100vw - 16px); }.appointment-pagination { flex-wrap: wrap; }.appointment-modal-body,.appointment-modal form > header,.appointment-modal footer { padding: 16px; } }
 @media(max-width:520px) { .appointment-stats { gap: 8px; }.appointment-stat h2 { font-size: 11px; }.appointment-stat > div { gap: 5px; }.appointment-stat-icon { width: 24px; height: 24px; }.appointment-stat > strong { font-size: 24px; }.appointment-stat p { min-height: 30px; }.appointment-definition-grid { grid-template-columns: 1fr; }.appointment-form-grid { grid-template-columns: 1fr; }.appointment-week-toolbar > div { flex-wrap: wrap; }.appointment-week-toolbar .appointment-calendar-date { width: 100%; margin-inline-start: 0; }.appointment-week-strip button { padding-inline: 0; }.appointment-week-strip small { font-size: 9px; }.appointment-profile-actions .clinic-button { padding-inline: 8px; }.appointment-pagination nav { gap: 2px; }.appointment-card { padding: 16px; }.appointment-modal { max-height: calc(100svh - 16px); }.appointment-drawer { height: calc(100svh - 16px); margin-block: 8px; } }
 @media(prefers-reduced-motion:reduce) { .appointment-skeleton span { animation: none; } }
+
+.appointment-payment-section { display:grid; gap:16px; }
+.appointment-insurance-status { min-width:0; border:0; padding:0; margin:0; }
+.appointment-insurance-status legend { text-transform:none!important; letter-spacing:0!important; font-size:13px!important; color:var(--ink)!important; font-weight:600; margin-bottom:6px; }
+.appointment-insurance-status>div { display:flex; gap:4px; flex-wrap:wrap; align-items:center; min-height:44px; }
+.appointment-approval-option { display:flex; align-items:center; justify-content:center; gap:4px; padding:6px 8px; border:1px solid var(--line2); background:var(--surf); border-radius:6px; color:var(--ink2); font-size:12px; cursor:pointer; }
+.appointment-approval-option input { margin:0; width:12px; height:12px; accent-color:currentColor; }
+.appointment-approval-option.pending.is-selected,.appointment-insurance-badge.pending { color:var(--warn); background:var(--warn-w); border-color:var(--warn); }
+.appointment-approval-option.approved.is-selected,.appointment-insurance-badge.approved { color:var(--good); background:var(--good-w); border-color:var(--good); }
+.appointment-approval-option.rejected.is-selected,.appointment-insurance-badge.rejected { color:var(--crit); background:var(--crit-w); border-color:var(--crit); }
+.appointment-insurance-status>small { display:block; margin-top:6px; color:var(--ink2); font-size:12px; line-height:17px; }
+.appointment-insurance-rejected { display:flex; align-items:center; gap:10px; padding:10px; border:1px solid var(--crit); border-radius:8px; background:var(--crit-w); }
+.appointment-insurance-rejected .appointment-alert { padding:0; border:0; background:none; flex:1; }
+.appointment-insurance-rejected>.clinic-button { flex:none; font-size:12px; }
+.appointment-alert-critical { background:var(--crit-w); border-color:var(--crit); color:var(--crit); }
+.appointment-insurance-badge { display:inline-flex; gap:4px; align-items:center; width:max-content; padding:2px 7px; border-radius:999px; font-size:11px; line-height:16px; white-space:nowrap; font-weight:600; }
+.appointment-insurance-detail { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.appointment-insurance-update { border:0; background:none; color:var(--pri); padding:2px; font:inherit; font-size:12px; text-decoration:underline; cursor:pointer; }
+.appointment-archived-label { display:inline-block; margin-inline-start:6px; color:var(--crit); font-size:11px; }
+.appointment-source-fields { margin-top:16px; }
+.appointment-source-fields>p { grid-column:1/-1; margin:0; }
+@media(max-width:520px) { .appointment-insurance-rejected { align-items:flex-start; flex-direction:column; } }

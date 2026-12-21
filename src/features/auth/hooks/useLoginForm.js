@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { exampleEmail } from '../constants/authCopy'
 import { authPaths } from '../constants/authRoutes'
+import {hasClinicWideAccess,branchSelectionPath} from '../utils/branchAccess'
 import { createAuthSchemas } from '../schema/authSchema'
 import { authValidationCopy } from '../constants/authValidationCopy'
 import useAuth from './useAuth'
@@ -24,9 +25,9 @@ export default function useLoginForm(page, arabic) {
   useEffect(() => {
     if (page !== 'login-check') return
     if (!auth.isAuthenticated) { navigate(authPaths.login, { replace: true }); return }
-    const timer = setTimeout(() => navigate(destination, { replace: true }), 350)
+    const timer = setTimeout(() => navigate(hasClinicWideAccess(auth.user) ? destination : branchSelectionPath, { replace: true, state: {from:destination} }), 350)
     return () => clearTimeout(timer)
-  }, [page, auth.isAuthenticated, navigate, destination])
+  }, [page, auth.isAuthenticated, auth.user, navigate, destination])
   const submit = form.handleSubmit(values => { if (!loginMutation.isPending) loginMutation.mutate(values) })
   return { form, submit, mutation: loginMutation, messages }
 }

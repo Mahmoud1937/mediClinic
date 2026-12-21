@@ -144,3 +144,25 @@
 @media(max-width:1000px){ .doctor-profile-columns { grid-template-columns:1fr; } .directory-page-header { align-items:flex-start; flex-wrap:wrap; } .directory-dialog { inset-inline-start:72px; margin-top:60px; } .directory-sheet { inset-inline-start:auto; margin-top:0; } }
 @media(max-width:800px){ .directory-workspace .clinic-main { padding:20px 16px; } .directory-dialog { inset-inline-start:0; margin-top:24px; } .directory-sheet { margin:0; } .directory-table { min-width:700px; } .specialty-stats { grid-template-columns:1fr; } .doctor-hero-body { padding-inline:16px; } .doctor-hero-copy { flex-basis:calc(100% - 106px); } .doctor-meta { gap:6px 12px; } }
 @media(max-width:520px){ .directory-actions { flex-wrap:wrap; } .directory-page-header h1 { font-size:24px; } .directory-filters { padding:12px; } .directory-filter { flex-basis:100%; } .directory-form-grid,.doctor-details-grid { grid-template-columns:1fr; } .doctor-hero-copy { padding-top:0; flex-basis:100%; } .doctor-hero-actions { margin:0; flex-wrap:wrap; } .doctor-tabs { padding-inline:10px; } .doctor-tabs a { padding-inline:8px; gap:4px; } .directory-dialog-body { padding:20px 16px; } .specialty-footnote { align-items:flex-start; } }
+
+/* Branches */
+.branch-table th:first-child { width:24%; }
+.branch-table td { height:63px; }
+.branch-table td small[lang=ar] { display:block; text-align:start; }
+.branch-table code { font-family:inherit; font-size:12px; line-height:17px; background:var(--surf2); color:var(--ink2); border-radius:4px; padding:2px 5px; }
+.branch-table .directory-actions { flex-wrap:wrap; }
+
+/* Branch directory layout */
+.branch-filters { padding:12px 14px; border-radius:10px; background:var(--surf); }
+.branch-filters .directory-search { max-width:520px; height:40px; }
+.branch-filters .directory-filter { height:40px; width:180px; }
+.branch-table-heading { display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 16px; border-bottom:1px solid var(--line); }
+.branch-table-heading>div { display:flex; align-items:center; gap:10px; color:var(--ink); font-size:14px; }
+.branch-table-heading strong { font-weight:600; }
+.branch-table-heading span { display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:var(--r-pill); background:var(--surf2); color:var(--ink2); font-size:12px; }
+.branch-table th { height:44px; background:var(--surf2); }
+.branch-table td { height:68px; }
+.branch-table .clinic-button { min-height:32px; padding-inline:10px; font-size:12px; }
+.branch-empty { border:0; border-radius:0; min-height:220px; }
+.branch-empty .clinic-button { margin-top:4px; }
+@media(max-width:800px){ .branch-filters .directory-search { max-width:none; } .branch-filters .directory-filter { width:100%; } .branch-table-heading { padding-inline:12px; } }
