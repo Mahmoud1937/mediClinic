@@ -1,6 +1,7 @@
 const sources=import.meta.glob('../../../assets/staff/*.svg',{eager:true,import:'default'})
 const asset=name=>sources[`../../../assets/staff/${name}`]
 export const staffAssets={
+  reset:asset("imgLeadingIcon1.svg"),
   shield:asset("imgIcon26.svg"),
   users:asset("imgIcon27.svg"),
   people:asset("imgIcon27.svg"),

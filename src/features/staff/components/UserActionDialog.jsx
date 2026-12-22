@@ -13,7 +13,7 @@ export default function UserActionDialog({action,user,t,onClose,onSaved}){
   const key=reset?'resetPassword':user.isActive?'deactivate':'reactivate'
   return <DirectoryDialog title={`${t(key)} ${user.name}${reset?'':'?'}`} width={reset?560:460} onClose={onClose} actionLabel={t(key)} cancelLabel={t('cancel')} closeLabel={t('close')} busy={mutation.isPending} danger={!reset&&user.isActive} onSubmit={form.handleSubmit(values=>mutation.mutate(reset?{id:user.id,values}:{id:user.id,isActive:!user.isActive}))}>
     <p>{t(reset?'resetHint':user.isActive?'deactivateHint':'reactivateHint')}</p>
-    {reset&&<div className="directory-form-grid">{['password','confirmPassword'].map(name=><DirectoryField key={name} control={form.control} name={name} type="password" autoComplete="new-password" label={t(name)}/>)}</div>}
+    {reset&&<div className="directory-form-grid">{['password','confirmPassword'].map(name=><DirectoryField key={name} control={form.control} name={name} type="password" autoComplete="new-password" label={t(name==='password'?'newPassword':'confirmNewPassword')} required autoFocus={name==='password'} disabled={mutation.isPending}/>)}</div>}
     {mutation.isError&&<p className="directory-field-error" role="alert">{getErrorMessage(mutation.error)}</p>}
   </DirectoryDialog>
 }

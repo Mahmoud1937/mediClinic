@@ -1,0 +1,8 @@
+import {useEffect} from 'react'
+import {useQuery,useMutation,useQueryClient} from '@tanstack/react-query'
+import useAuth from '../../auth/hooks/useAuth'
+import useBranch from '../../auth/hooks/useBranch'
+import {PERMISSIONS} from '../../auth/constants/permissionCodes'
+import {notificationKey,getNotifications,markNotificationsRead} from '../services/notificationsService'
+
+export default function useNotifications(){const {user,hasPermission}=useAuth(),{activeBranch}=useBranch(),client=useQueryClient(),enabled=!!user&&hasPermission(PERMISSIONS.notificationsRead),key=[...notificationKey,user?.clinicId,user?.id];useEffect(()=>{if(!enabled)return;const refresh=()=>{void client.invalidateQueries({queryKey:notificationKey})};const storage=event=>{if(event.key===null||event.key?.startsWith('clinic-notifications-read-v1:')||event.key==='clinic-appointments-preview-v1')refresh()};window.addEventListener('storage',storage);const off=client.getQueryCache().subscribe(event=>{if(event.type==='updated'&&event.action.type==='success'&&['appointments','patient-messages','patients','clinic-directory'].includes(event.query.queryKey[0]))refresh()});return()=>{off();window.removeEventListener('storage',storage)}},[enabled,client]);const query=useQuery({queryKey:key,queryFn:getNotifications,enabled,staleTime:30000,retry:false});const mutation=useMutation({mutationFn:markNotificationsRead,onSuccess:rows=>client.setQueryData(key,rows)});const rows=(query.data??[]).filter(item=>!activeBranch||!item.branch||item.branch===activeBranch.name);return {...query,rows,unread:rows.filter(item=>!item.readAt).length,canRead:enabled,markRead:mutation.mutateAsync,marking:mutation.isPending,markError:mutation.error}}

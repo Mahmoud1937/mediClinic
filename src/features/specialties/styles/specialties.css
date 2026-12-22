@@ -43,3 +43,5 @@
 .specialties-workspace .specialty-table small[lang=ar],.specialty-suggestions small[lang=ar],.specialties-workspace input[dir=rtl] { font-family:'Noto Sans Arabic Variable','Noto Sans Arabic',sans-serif; }
 .specialties-workspace .specialty-stat-icon img { filter:brightness(0) saturate(100%) invert(24%) sepia(99%) saturate(2107%) hue-rotate(199deg) brightness(97%) contrast(106%); }
 .specialties-workspace .specialty-stat-warning .specialty-stat-icon img { filter:brightness(0) saturate(100%) invert(39%) sepia(79%) saturate(913%) hue-rotate(3deg) brightness(87%) contrast(103%); }
+
+.specialties-workspace .directory-search input:focus-visible { outline:none; box-shadow:none; }

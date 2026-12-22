@@ -36,6 +36,10 @@ function readStoredSession() {
           item.user.permissions=[...new Set([...item.user.permissions,...grants])];item.patientsPermissionsVersion=1
           try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the preview session in memory. */ }
         }
+        if(!item.notificationsPermissionsVersion){
+          item.user.permissions=[...new Set([...item.user.permissions,PERMISSIONS.notificationsRead])];item.notificationsPermissionsVersion=1
+          try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the preview session in memory. */ }
+        }
         return item
       }
     } catch { /* Ignore expired or invalid preview sessions. */ }

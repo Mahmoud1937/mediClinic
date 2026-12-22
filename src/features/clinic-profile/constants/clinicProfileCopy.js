@@ -52,3 +52,6 @@ export const clinicProfileCopy = {
     search: 'ابحث في بيانات العيادة', loading: 'جارٍ تحميل ملف العيادة', clinicStatus: 'حالة العيادة:',
   },
 }
+
+Object.assign(clinicProfileCopy.en,{setUpTitle:'Set up clinic profile',firstBranch:'First branch',firstBranchHint:'Every clinic needs at least one branch. You can add more later from Branches.',branchName:'Branch name',branchPhone:'Branch phone (optional)',branchAddress:'Address (optional)',closingWarning:'Keeps historical data but blocks creating or changing records.'})
+Object.assign(clinicProfileCopy.ar,{setUpTitle:'إعداد ملف العيادة',firstBranch:'أول فرع',firstBranchHint:'تحتاج كل عيادة إلى فرع واحد على الأقل. يمكنك إضافة فروع أخرى لاحقًا.',branchName:'اسم الفرع',branchPhone:'هاتف الفرع (اختياري)',branchAddress:'العنوان (اختياري)',closingWarning:'تبقى السجلات السابقة محفوظة عند إغلاق العيادة.'})

@@ -1,5 +1,7 @@
 import i18n from '../../localization/i18n'
 const messages = {
+  clinicAlreadySetup:['A first branch already exists. Refresh the clinic profile.','يوجد فرع بالفعل. حدّث ملف العيادة.'],
+  branchNameRequired:['Enter the first branch name.','أدخل اسم أول فرع.'],
   specialtyDuplicate:['This specialty is already offered by your clinic.','هذا التخصص مضاف بالفعل إلى عيادتك.'],
   specialtyCodeDuplicate:['This short code is already used. Choose another or leave it empty.','الكود مستخدم بالفعل. اختر كودًا آخر أو اتركه فارغًا.'],
   sourceExamination:["Choose a completed examination for this patient and branch.","اختر كشفًا مكتملًا لهذا المريض في هذا الفرع."],

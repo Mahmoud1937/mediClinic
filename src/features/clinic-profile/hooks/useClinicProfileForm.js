@@ -5,11 +5,11 @@ import { createClinicProfileSchema } from '../schema/clinicProfileSchema'
 import { maxLogoBytes } from '../constants/clinicProfile'
 import useClinicProfileMutation from './useClinicProfileMutation'
 
-export default function useClinicProfileForm({ profile, copy, onSuccess, showErrors }) {
-  const schema = useMemo(() => createClinicProfileSchema(copy), [copy])
+export default function useClinicProfileForm({ profile, copy, onSuccess, showErrors,setup=false }) {
+  const schema = useMemo(() => createClinicProfileSchema(copy,setup), [copy,setup])
   const form = useForm({
     resolver: zodResolver(schema), mode: 'onSubmit', reValidateMode: 'onChange',
-    defaultValues: { name: showErrors ? '' : profile.name, status: profile.status, phone: showErrors ? '+20 2 55' : profile.phone },
+    defaultValues: { name: showErrors ? '' : profile.name, status: profile.status, phone: showErrors ? '+20 2 55' : profile.phone,branchName:'',branchPhone:'',branchAddress:'' },
   })
   const { trigger } = form
   useEffect(() => { if (showErrors) void trigger() }, [showErrors, trigger])
@@ -18,7 +18,7 @@ export default function useClinicProfileForm({ profile, copy, onSuccess, showErr
   const [readingLogo, setReadingLogo] = useState(false)
   const selection = useRef(0)
   useEffect(() => () => { selection.current += 1 }, [])
-  const mutation = useClinicProfileMutation(onSuccess, form.setError)
+  const mutation = useClinicProfileMutation(onSuccess, form.setError,setup)
   async function chooseLogo(file) {
     if (!file) return
     const request = ++selection.current

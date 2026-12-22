@@ -15,7 +15,7 @@ export default function ClinicProfileHero({ profile, arabic, copy, onEdit }) {
         <div className="cp-heading"><h1>{profileName(profile, arabic)}</h1><ClinicStatusBadge status={profile.status} arabic={arabic} /></div>
         <p>{copy.subtitle}</p>
         <div className="cp-meta">
-          {profile.phone && <span><ClinicProfileIcon name="phone" /><bdi>{profile.phone}</bdi></span>}
+          {<span><ClinicProfileIcon name="phone" /><bdi>{profile.phone||copy.notSet}</bdi></span>}
           <span><ClinicProfileIcon name="building" />{profile.activeBranches} {copy.branches}</span>
         </div>
       </div>

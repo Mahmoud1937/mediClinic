@@ -1,4 +1,4 @@
-const copy = {
+const copy = {"newPassword":["New password","كلمة المرور الجديدة"],"confirmNewPassword":["Confirm new password","تأكيد كلمة المرور الجديدة"],"activeDoctors":["Active doctors","الأطباء النشطون"],"activeUsers":["Active users","المستخدمون النشطون"],
   "users": [
     "Users",
     "المستخدمون"

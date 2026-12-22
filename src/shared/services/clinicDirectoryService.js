@@ -67,3 +67,5 @@ export function updateClinicDirectory(permission, apply) {
 export function directoryHistory(action) {
   return {id:crypto.randomUUID(),action,at:new Date().toISOString(),actor:getSessionSnapshot()?.user.name??'Clinic Admin'}
 }
+
+export function getClinicSetupSummary(){requireDirectoryPermission(PERMISSIONS.profileRead);const directory=read();return {activeBranches:directory.branches.filter(branch=>branch.isActive).length,totalBranches:directory.branches.length}}

@@ -1,2 +1,3 @@
-import {permissionModules} from '../constants/permissionCatalog'
-export default function PermissionSummary({permissions,t}){return permissions.length?<div className="staff-permission-summary">{permissionModules.filter(module=>module.permissions.some(code=>permissions.includes(code))).map(module=><section key={module.id}><h3>{module.id.replaceAll('_',' ').toUpperCase()}</h3>{module.permissions.filter(code=>permissions.includes(code)).map(code=><code key={code}>{code}</code>)}</section>)}</div>:<p className="directory-muted">{t('noPermissions')}</p>}
+import {useTranslation} from 'react-i18next'
+import PermissionEditor from './PermissionEditor'
+export default function PermissionSummary({permissions,t}){const {i18n}=useTranslation();return permissions.length?<PermissionEditor values={permissions} readOnly disabled arabic={i18n.language.startsWith('ar')} t={t}/>:<p className="directory-muted">{t('noPermissions')}</p>}

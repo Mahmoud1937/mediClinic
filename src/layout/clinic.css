@@ -133,3 +133,16 @@
 .clinic-branch>strong { font-size:13px; font-weight:600; white-space:nowrap; }
 .branch-switch-retry { border:0; padding:0; background:transparent; color:var(--pri); font:inherit; font-size:12px; cursor:pointer; }
 @media(max-width:520px) { .clinic-topbar .clinic-branch { display:flex; flex:none; max-width:150px; } .clinic-topbar .clinic-branch .clinic-select { min-width:0; } }
+
+/* Shared search focus: one continuous border, without an offset gap. */
+.clinic-workspace :is(.directory-search,.appointment-search,.clinic-search,.specialty-search-field):focus-within {
+  border-color:var(--focus);
+  outline:1px solid var(--focus);
+  outline-offset:0;
+  box-shadow:none;
+}
+.clinic-workspace :is(.directory-search,.appointment-search,.clinic-search,.specialty-search-field) input:focus-visible {
+  border:0;
+  outline:none;
+  box-shadow:none;
+}

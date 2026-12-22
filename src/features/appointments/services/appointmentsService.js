@@ -1,3 +1,4 @@
+import {configureAutomaticMessages} from '../../messages/services/messagesService'
 import {readEncounterRecords as readRecords,mutateEncounterRecords as mutateRecords} from '../../../shared/services/encounterRepository'
 import {createVisitFromAppointment} from '../../visits/utils/createVisit'
 import { doctors, isSlotAvailable } from '../constants/appointments'
@@ -52,6 +53,7 @@ export async function bookAppointment({ values: rawValues, register }) {
       status: 'confirmed', visit: null, history: [history('Confirmed', 'Booked at reception')],
       messages: [{ title: 'Booking confirmed', channel: 'SMS', status: 'Queued', recipient: patient.phone, text: `Your appointment is confirmed for ${values.bookingDate} at ${values.time}.`, at: new Date().toISOString() }],
     }
+    configureAutomaticMessages(records,item,item.messages)
     records.appointments.push(item)
     return item
   })
@@ -83,6 +85,7 @@ export async function performAppointmentAction({ id, action, values: rawValues }
     const date = action === 'reschedule' ? values.date : item.date
     const time = action === 'reschedule' ? values.time : item.time
     if (['reschedule', 'approve'].includes(action) && !isSlotAvailable(records.appointments, item.doctorId, date, time, item.duration, id)) throw new AppError('slot', { time: 'slot' })
+    const previousMessageCount=item.messages.length
     const previousStatus = item.status
     const status = { cancel: 'cancelled', reject: 'cancelled', approve: 'confirmed', reschedule: 'confirmed', noshow: 'noshow' }[action]
     const entry = history(`${previousStatus} → ${status}`, values.reason || action)
@@ -96,6 +99,7 @@ export async function performAppointmentAction({ id, action, values: rawValues }
         text: action === 'reschedule' ? `Your appointment was rescheduled to ${date} at ${time}.` : action === 'approve' ? 'Your appointment has been confirmed.' : 'Your appointment has been cancelled.',
       })
     }
+    configureAutomaticMessages(records,item,item.messages.slice(previousMessageCount))
     return item
   })
 }

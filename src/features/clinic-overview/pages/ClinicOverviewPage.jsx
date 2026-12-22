@@ -24,6 +24,7 @@ export default function ClinicOverviewPage() {
   const openNotifications = () => { setNotificationsRead(true); setDialog({ title: arabic ? 'الإشعارات' : 'Notifications', body: arabic ? 'لا توجد إشعارات جديدة.' : 'No new notifications.' }) }
   const openAccount = () => setDialog({ account: true, title: arabic ? 'حسابي' : 'My account', body: arabic ? 'مدير العيادة · مجموعة النور الطبية' : 'Clinic Admin · Al Noor Medical Group' })
   function onNavigate(id) {
+    if(id==='messages')return navigate('/clinic/messages')
     if(id==='patients')return navigate('/clinic/patients')
     if(id==='accounts')return navigate('/clinic/users')
     if(id==='roles')return navigate('/clinic/roles')

@@ -24,6 +24,7 @@ function AppointmentsWorkspace() {
   const [dialog,setDialog] = useState(null)
   const [notificationCount,setNotificationCount] = useState(3)
   function onNavigate(id) {
+    if(id==='messages')return navigate('/clinic/messages')
     if(id==='patients')return navigate('/clinic/patients')
     if(id==='accounts')return navigate('/clinic/users')
     if(id==='roles')return navigate('/clinic/roles')
