@@ -4,7 +4,7 @@ import DirectoryBadge from '../../../shared/components/DirectoryBadge'
 import {doctorUser,doctorSpecialty} from '../../../shared/constants/clinicDirectoryData'
 
 export default function DoctorsTable({directory,rows,arabic,t,onSort}){
-  return <div className="directory-table-panel"><div className="directory-table-scroll"><table className="directory-table"><thead><tr>
+  return <div className="directory-table-panel doctor-directory-table"><div className="directory-table-scroll"><table className="directory-table"><thead><tr>
     {['doctor','specialty','rank','branches','status','actions'].map(key=><th key={key} scope="col">{key==='actions'?t(key):<button onClick={()=>onSort(key)}>{t(key)}<DirectoryIcon name="sort"/></button>}</th>)}
   </tr></thead><tbody>{rows.map(doctor=>{const user=doctorUser(directory,doctor),specialty=doctorSpecialty(directory,doctor);return <tr key={doctor.id}>
     <td><Link className="directory-name" to={'/clinic/doctors/'+doctor.id}>{arabic?user.nameAr:user.name}</Link><small>{doctor.licenseNumber||'—'}</small></td>

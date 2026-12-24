@@ -4,7 +4,7 @@ export const clinicNavigation = [
     { id: 'appointments', label: 'Appointments', labelAr: 'المواعيد', icon: 'calendar' },
     { id: 'visits', label: 'Visits', labelAr: 'الزيارات', icon: 'activity' },
     { id: 'patients', label: 'Patients', labelAr: 'المرضى', icon: 'users' },
-    { id: 'messages', label: 'Patient messages', labelAr: 'رسائل المرضى', icon: 'mail' },
+    { id: 'messages', label: 'Messages', labelAr: 'الرسائل', icon: 'mail' },
   ] },
   { id: 'billing', label: 'Billing', labelAr: 'الفوترة', items: [
     { id: 'financial', label: 'Financial overview', labelAr: 'النظرة المالية', icon: 'chart' },

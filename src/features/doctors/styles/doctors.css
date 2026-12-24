@@ -1,0 +1,74 @@
+.doctor-profile-columns { grid-template-columns:minmax(0,740fr) minmax(280px,368fr); }
+.doctor-workspace .clinic-main { min-width:0; }
+.doctor-profile-side,.doctor-schedule-stack { display:grid; gap:20px; min-width:0; align-content:start; }
+.doctor-hero-actions { align-items:center; }
+.doctor-switch { display:flex; align-items:center; gap:8px; border:1px solid var(--line2); border-radius:var(--r-md); min-width:164px; height:40px; padding:0 12px; background:var(--surf); font-weight:600; }
+.doctor-tabs { overflow-x:auto; white-space:nowrap; }
+.doctor-tabs .directory-icon img { flex:none; }
+.doctor-overline { margin:0; font-size:12px; font-weight:600; text-transform:uppercase; color:var(--ink2); letter-spacing:.06em; }
+.doctor-workspace .directory-dialog hr { border:0; border-top:1px solid var(--line); margin:0; width:100%; }
+.doctor-branch-checkboxes { display:flex; flex-wrap:wrap; gap:8px 20px; }
+.doctor-blue-table th,.doctor-record-card .directory-table th,.doctor-directory-table .directory-table th { background:var(--pri); color:var(--pri-ink,#fff); }
+.doctor-record-card .directory-table-scroll,.doctor-blue-table { border-radius:8px 8px 0 0; overflow:hidden; }
+.doctor-record-card .directory-table { font-size:13px; }
+.doctor-record-card .directory-empty { border:0; padding:36px 12px; }
+.doctor-profile-side p { overflow-wrap:anywhere; }
+.doctor-section-header { display:flex; gap:12px; align-items:flex-start; }
+.doctor-section-header>div { min-width:0; flex:1; }
+.doctor-section-header p { margin-top:3px; color:var(--ink2); font-size:14px; line-height:1.45; }
+.doctor-section-header>.clinic-button { flex:none; }
+.doctor-count { display:inline-flex; background:var(--surf2); border-radius:999px; padding:1px 7px; font-size:13px; color:var(--ink2); }
+.doctor-hours-card { padding:18px; gap:16px; }
+.doctor-hours-scroll { overflow-x:auto; }
+.doctor-hours-grid { min-width:820px; }
+.doctor-hours-axis,.doctor-hours-row { display:grid; grid-template-columns:112px minmax(280px,1fr) 228px; align-items:center; gap:12px; }
+.doctor-hours-axis { padding-bottom:6px; border-bottom:1px solid var(--line); color:var(--ink2); font-size:12px; }
+.doctor-hours-axis>div { position:relative; height:16px; }
+.doctor-hours-axis>div>span { position:absolute; top:0; }
+.doctor-hours-row { min-height:61px; border-bottom:1px solid var(--line); padding-block:10px; }
+.doctor-hours-row:last-child { border-bottom:0; }
+.doctor-hours-row>strong { font-size:14px; font-weight:600; }
+.doctor-hours-track { position:relative; height:30px; border-radius:6px; background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / 17 - 1px),var(--line) calc(100% / 17 - 1px),var(--line) calc(100% / 17)),var(--surf2); overflow:hidden; }
+.doctor-branch-band { position:absolute; top:0; bottom:0; background:var(--pri-l); opacity:.6; border-inline:1px dashed var(--pri); }
+.doctor-hours-band { position:absolute; top:4px; height:22px; background:var(--pri); color:var(--pri-ink,#fff); border-radius:4px; font-size:12px; font-weight:600; text-align:center; overflow:hidden; white-space:nowrap; line-height:22px; }
+.doctor-hours-band.is-outside { background:#f5b942; color:var(--pri-ink,#fff); }
+.doctor-hours-inside { position:absolute; top:0; height:100%; background:var(--pri); }
+.doctor-hours-band>bdi { position:relative; z-index:1; }
+.doctor-hours-band.is-inactive { background:var(--line2); color:var(--ink2); }
+.doctor-hours-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:flex-end; }
+.doctor-range-pill { display:inline-flex; gap:8px; align-items:center; min-height:38px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; font-size:13px; color:var(--ink2); }
+.doctor-range-pill button { display:flex; align-items:center; justify-content:center; background:transparent; border:0; padding:2px; min-height:24px; cursor:pointer; }
+.doctor-hours-actions>.directory-icon-button { width:28px; height:32px; }
+.doctor-hours-legend { display:flex; gap:16px; flex-wrap:wrap; color:var(--ink2); font-size:13px; }
+.doctor-hours-legend>span { display:flex; align-items:center; gap:6px; }
+.doctor-hours-legend i { display:block; width:14px; height:8px; border-radius:2px; background:var(--pri); }
+.doctor-hours-legend .doctor-legend-branchOpen { background:var(--pri-l); border:1px dashed var(--pri); }
+.doctor-hours-legend .doctor-legend-outsideHours { background:#f5b942; }
+.doctor-hours-legend .doctor-legend-inactive { background:var(--line2); }
+.doctor-day-field { border:0; padding:0; margin:0; min-width:0; }
+.doctor-day-field legend { font-size:13px; font-weight:600; margin-bottom:10px; }
+.doctor-day-field>div { display:flex; gap:6px; flex-wrap:wrap; }
+.doctor-day-field label { display:flex; align-items:center; gap:4px; border:1px solid var(--line); border-radius:999px; padding:6px 8px; min-height:34px; color:var(--ink2); font-size:13px; cursor:pointer; }
+.doctor-day-field label.is-selected { border-color:var(--pri); background:var(--pri-w); color:var(--pri); }
+.doctor-day-field input { width:14px; height:14px; accent-color:var(--pri); }
+.doctor-bookable-days { display:grid; grid-template-columns:repeat(7,minmax(120px,1fr)); gap:8px; overflow-x:auto; padding-bottom:2px; }
+.doctor-bookable-days article { border:1px solid var(--line); border-radius:8px; padding:12px 10px 14px; display:grid; align-content:start; gap:6px; }
+.doctor-bookable-days article.is-today { border:2px solid var(--pri); padding:11px 9px 13px; }
+.doctor-bookable-days article>small { color:var(--ink2); text-transform:uppercase; font-size:12px; font-weight:600; }
+.doctor-bookable-days h3 { font-size:20px; margin:0; font-weight:600; }
+.doctor-bookable-days p { color:var(--ink2); font-size:13px; margin-block:4px; }
+.doctor-bookable-days strong { display:grid; gap:4px; color:var(--pri); font-size:13px; font-weight:600; }
+.doctor-bookable-days bdi { display:block; }
+.doctor-history li { display:flex; align-items:center; gap:12px; padding-block:12px; }
+.doctor-history li>div { display:grid; gap:4px; flex:1; min-width:0; }
+.doctor-history-avatar { display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; flex:none; background:var(--pri-w); color:var(--pri); font-size:12px; font-weight:600; }
+.doctor-skeleton { padding:20px; gap:14px; }
+.doctor-skeleton>span,.doctor-skeleton>div>span { display:block; height:16px; border-radius:5px; background:var(--surf2); animation:doctor-pulse 1.4s ease-in-out infinite; }
+.doctor-skeleton .doctor-skeleton-title { width:30%; height:18px; }
+.doctor-skeleton .doctor-skeleton-field { width:40%; height:40px; }
+.doctor-skeleton>div { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+@keyframes doctor-pulse { 50% { opacity:.45; } }
+@media(prefers-reduced-motion:reduce){ .doctor-skeleton>span,.doctor-skeleton>div>span { animation:none; } }
+@media(max-width:1100px){ .doctor-profile-columns { grid-template-columns:minmax(0,1fr); } .doctor-section-header { flex-wrap:wrap; } }
+@media(max-width:600px){ .doctor-hero-actions { margin-inline-start:0; flex-wrap:wrap; flex:1 1 100%; min-width:0; max-width:100%; } .doctor-switch { min-width:150px; } .doctor-section-header>.clinic-button { margin-inline-start:46px; } .doctor-history li { flex-wrap:wrap; } .doctor-skeleton .doctor-skeleton-field { width:70%; } }
+@media(max-width:520px){ .doctor-workspace .clinic-topbar .clinic-search { display:none; } }

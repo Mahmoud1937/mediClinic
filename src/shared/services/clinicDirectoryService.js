@@ -1,4 +1,5 @@
 import {hydrateStaff} from '../../features/staff/constants/staffData'
+import {hydrateServices} from '../../features/services/constants/servicesData'
 import {hydrateBranches,syncStaffBranches} from '../../features/branches/constants/branchesData'
 import {permissionCatalog} from '../../features/staff/constants/permissionCatalog'
 import AppError from '../utils/AppError'
@@ -18,6 +19,7 @@ function storageKey() {
 function withBranches(directory) {
   hydrateBranches(directory)
   syncStaffBranches(directory)
+  hydrateServices(directory)
   return directory
 }
 function read() {
@@ -32,7 +34,7 @@ function read() {
   }catch{throw new AppError('corruptData')}
 }
 export async function getClinicDirectory() {
-  if([PERMISSIONS.doctorsRead,PERMISSIONS.specialtiesRead,PERMISSIONS.usersRead,PERMISSIONS.rolesRead].every(permission=>requirePermission(permission)))throw new AppError(getSessionSnapshot()?'forbidden':'unauthorized')
+  if([PERMISSIONS.servicesRead,PERMISSIONS.doctorsRead,PERMISSIONS.specialtiesRead,PERMISSIONS.usersRead,PERMISSIONS.rolesRead].every(permission=>requirePermission(permission)))throw new AppError(getSessionSnapshot()?'forbidden':'unauthorized')
   return read()
 }
 // Self-service branch summary; it does not require staff-directory browsing permission.

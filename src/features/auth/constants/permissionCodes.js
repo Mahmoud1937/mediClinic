@@ -1,4 +1,5 @@
 export const PERMISSIONS = {
+  servicesRead:'services.view',servicesManage:'services.manage',pricesManage:'prices.manage',
   notificationsRead:'notifications.view',
   patientsRead:'patients.view',patientsUpdate:'patients.update',patientsArchive:'patients.archive',patientsContacts:'patients.manage_contacts',
   usersRead:'users.view',usersCreate:'users.create',usersUpdate:'users.update',usersDeactivate:'users.deactivate',

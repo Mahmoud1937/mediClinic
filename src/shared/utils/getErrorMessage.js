@@ -1,5 +1,17 @@
 import i18n from '../../localization/i18n'
 const messages = {
+  serviceCode:['This service code is already used.','كود الخدمة مستخدم بالفعل.'],
+  serviceInUse:['This service has prices or existing records. Deactivate it to keep its history.','الخدمة مرتبطة بأسعار أو سجلات. يمكنك إيقافها للاحتفاظ بالسجل.'],
+  serviceInactive:['Activate the service before setting a price.','فعّل الخدمة قبل إضافة سعر.'],
+  pricePast:['New prices must start today or later.','يجب أن يبدأ السعر من اليوم أو بعده.'],
+  priceScope:['Choose a branch, a doctor, or both for a special price.','اختر فرعًا أو طبيبًا أو كليهما للسعر الخاص.'],
+  priceImmutable:['Past and current price records are kept. Create a new price instead.','يُحتفظ بالأسعار الحالية والسابقة. أضف سعرًا جديدًا.'],
+  priceDuplicate:['A price already starts on this date for this scope. Edit that planned price.','يوجد سعر يبدأ بهذا التاريخ. عدّل السعر المخطط.'],
+  messageStaff:['Choose an active doctor or staff member.','اختر طبيبًا أو موظفًا نشطًا.'],
+  messageAddress:['This person has no valid address for this channel. Choose another channel.','لا يوجد عنوان صحيح لهذا الشخص على هذه القناة. اختر قناة أخرى.'],
+  messageRecipient:['Choose one recipient only.','اختر مستلمًا واحدًا فقط.'],
+  doctorBranch:['Choose an active branch assigned to this doctor.','اختر فرعًا نشطًا معيّنًا لهذا الطبيب.'],
+  doctorSettingDuplicate:['This setting already exists. Edit the existing record.','هذا الإعداد موجود بالفعل. عدّل السجل الحالي.'],
   clinicAlreadySetup:['A first branch already exists. Refresh the clinic profile.','يوجد فرع بالفعل. حدّث ملف العيادة.'],
   branchNameRequired:['Enter the first branch name.','أدخل اسم أول فرع.'],
   specialtyDuplicate:['This specialty is already offered by your clinic.','هذا التخصص مضاف بالفعل إلى عيادتك.'],

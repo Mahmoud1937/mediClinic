@@ -12,6 +12,7 @@ export function readEncounterRecords(){
   try{
     records=raw?JSON.parse(raw):structuredClone({appointments:initialAppointments,patients})
     if(!Array.isArray(records.appointments)||!Array.isArray(records.patients))throw new Error()
+    if(records.staffMessages!==undefined&&(!Array.isArray(records.staffMessages)||!records.staffMessages.every(item=>item.id&&item.staffId&&item.clinicId&&typeof item.text==='string'&&typeof item.recipient==='string')))throw new Error()
     if(!records.patients.every(item=>item.id&&typeof item.name==='string'&&typeof item.mrn==='string'))throw new Error()
     if(!records.appointments.every(item=>item.id&&item.date&&item.time&&Array.isArray(item.history)&&Array.isArray(item.messages)&&records.patients.some(patient=>patient.id===item.patientId)))throw new Error()
     if(records.visits===undefined)records.visits=initialVisitRecords(records,!!raw)

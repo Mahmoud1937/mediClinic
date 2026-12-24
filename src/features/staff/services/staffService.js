@@ -1,4 +1,4 @@
-import {updateClinicDirectory,directoryHistory} from '../../../shared/services/clinicDirectoryService'
+import {updateClinicDirectory,directoryHistory,requireDirectoryPermission} from '../../../shared/services/clinicDirectoryService'
 import {PERMISSIONS} from '../../auth/constants/permissionCodes'
 import {getSessionSnapshot} from '../../auth/utils/authSession'
 import AppError from '../../../shared/utils/AppError'
@@ -23,10 +23,12 @@ async function passwordVerifier(password){
   const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},key,256)
   return {algorithm:'PBKDF2-SHA256',iterations:600000,salt:Array.from(salt),hash:Array.from(new Uint8Array(bits))}
 }
-export async function saveUser({id,values}){
+export async function saveUser({id,values,doctorProfile=false}){
+  if(doctorProfile){requireDirectoryPermission(PERMISSIONS.doctorsCreate);if(id||values.roleId!=='doctor')throw new AppError('forbidden')}
   const input=userSchema(t,!!id).parse(values)
   const verifier=id?null:await passwordVerifier(input.password)
   return updateClinicDirectory(id?PERMISSIONS.usersUpdate:PERMISSIONS.usersCreate,directory=>{
+    if(doctorProfile)requireDirectoryPermission(PERMISSIONS.doctorsCreate)
     const user=id?findUser(directory,id):null
     checkEmail(directory,input.email,id)
     const role=validateRole(directory,input.roleId,user?.roleId)

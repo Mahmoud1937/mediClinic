@@ -11,6 +11,8 @@ const router = createBrowserRouter([
   { index: true, element: <Navigate to={authPaths.login} replace /> },
   {path:'/auth/select-branch',lazy:async()=>({Component:(await import('../features/auth/pages/SelectBranchPage')).default})},
   { Component: ProtectedRoute, children: [
+  {path:'/clinic/services',handle:{permissions:[PERMISSIONS.servicesRead]},lazy:async()=>({Component:(await import('../features/services/pages/ServicesPage')).default})},
+  {path:'/clinic/services/:serviceId/:tab?',handle:{permissions:[PERMISSIONS.servicesRead]},lazy:async()=>({Component:(await import('../features/services/pages/ServiceDetailsPage')).default})},
   {path:'/clinic/notifications',handle:{permissions:[PERMISSIONS.notificationsRead]},lazy:async()=>({Component:(await import('../features/notifications/pages/NotificationsPage')).default})},
   {path:'/clinic/messages',handle:{permissions:[PERMISSIONS.messagesSend]},lazy:async()=>({Component:(await import('../features/messages/pages/PatientMessagesPage')).default})},
   {path:'/clinic/messages/settings',handle:{permissions:[PERMISSIONS.messagesSend]},lazy:async()=>({Component:(await import('../features/messages/pages/MessageSettingsPage')).default})},
@@ -34,7 +36,7 @@ const router = createBrowserRouter([
     {path:':visitId',lazy:async()=>({Component:(await import('../features/visits/pages/VisitDetailsPage')).default})},
   ]},
   { path:'/clinic/doctors', handle:{permissions:[PERMISSIONS.doctorsRead]}, lazy:async()=>({Component:(await import('../features/doctors/pages/DoctorsListPage')).default}) },
-  { path:'/clinic/doctors/new', handle:{permissions:[PERMISSIONS.doctorsRead,PERMISSIONS.doctorsCreate]}, lazy:async()=>({Component:(await import('../features/doctors/pages/DoctorsListPage')).default}) },
+  { path:'/clinic/doctors/new', handle:{permissions:[PERMISSIONS.doctorsRead,PERMISSIONS.doctorsCreate,PERMISSIONS.usersCreate]}, lazy:async()=>({Component:(await import('../features/doctors/pages/DoctorsListPage')).default}) },
   { path:'/clinic/doctors/:doctorId/:tab?', handle:{permissions:[PERMISSIONS.doctorsRead]}, lazy:async()=>({Component:(await import('../features/doctors/pages/DoctorProfilePage')).default}) },
   { path:'/clinic/branches', handle:{permissions:[PERMISSIONS.branchesRead]}, lazy:async()=>({Component:(await import('../features/branches/pages/BranchesListPage')).default}) },
   { path:'/clinic/branches/:branchId/:tab?', handle:{permissions:[PERMISSIONS.branchesRead]}, lazy:async()=>({Component:(await import('../features/branches/pages/BranchDetailsPage')).default}) },
