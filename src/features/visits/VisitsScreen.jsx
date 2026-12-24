@@ -18,7 +18,7 @@ export default function VisitsScreen(){
   const records=useVisitsQuery()
   const [search,setSearch]=useState(''),[date,setDate]=useState(referenceDate),[doctorId,setDoctorId]=useState('all'),[dialog,setDialog]=useState(null),[read,setRead]=useState(false)
   function onNavigate(id){
-    const routes={messages:'/clinic/messages',patients:'/clinic/patients',branches:'/clinic/branches',accounts:'/clinic/users',roles:'/clinic/roles',dashboard:'/clinic/overview',profile:'/clinic/profile',appointments:'/clinic/appointments',visits:'/clinic/visits',doctors:'/clinic/doctors',specialties:'/clinic/specialties',checklist:'/clinic/overview/setup'}
+    const routes={messages:'/clinic/messages',patients:'/clinic/patients',branches:'/clinic/branches',accounts:'/clinic/users',roles:'/clinic/roles',dashboard:'/clinic/overview',profile:'/clinic/profile',appointments:'/clinic/appointments',visits:'/clinic/visits',doctors:'/clinic/doctors',specialties:'/clinic/specialties',hours:'/clinic/scheduling','visit-types':'/clinic/visit-types',booking:'/clinic/online-booking',checklist:'/clinic/overview/setup'}
     if(routes[id])return navigate(routes[id])
     const item=clinicNavigation.flatMap(group=>group.items??[group]).find(item=>item.id===id)
     if(item)setDialog({title:arabic?item.labelAr:item.label,body:t('noRecords')})

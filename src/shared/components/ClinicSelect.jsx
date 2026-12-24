@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import ClinicIcon from './ClinicIcon'
 import '../styles/clinic-select.css'
 
-export default function ClinicSelect({ options = [], value, defaultValue, onChange, name, id, required = false, disabled = false, indicator, ...props }) {
+export default function ClinicSelect({ options = [], value, defaultValue, onChange, name, id, required = false, disabled = false, indicator, placeholder, ...props }) {
   const generatedId = useId()
   const controlId = id ?? generatedId
   const menuId = `${controlId}-options`
@@ -102,10 +102,11 @@ export default function ClinicSelect({ options = [], value, defaultValue, onChan
 
   return <span className="clinic-select" ref={root}>
     <select ref={native} className="clinic-select-native" aria-hidden="true" tabIndex={-1} name={name} value={selectedValue} required={required} disabled={disabled} onChange={event => { if (value === undefined) setInternalValue(event.target.value); setInvalid(false); onChange?.(event) }} onInvalid={event => { event.preventDefault(); setInvalid(true); trigger.current.focus(); show() }}>
+      {placeholder && <option value="" disabled />}
       {items.map(item => <option key={item.value} value={item.value} disabled={item.disabled}>{item.label}</option>)}
     </select>
     <button {...props} ref={trigger} id={controlId} type="button" className="clinic-select-trigger" role="combobox" aria-haspopup="listbox" aria-expanded={open && !disabled} aria-controls={open ? menuId : undefined} aria-activedescendant={open ? `${menuId}-${active}` : undefined} aria-required={required || undefined} aria-invalid={invalid || props['aria-invalid'] || undefined} disabled={disabled} onClick={() => open ? setOpen(false) : show()} onKeyDown={keyDown}>
-      <span>{items[selectedIndex]?.label ?? ''}</span>{indicator ?? <ClinicIcon name="down" />}
+      <span>{items[selectedIndex]?.label ?? placeholder ?? ''}</span>{indicator ?? <ClinicIcon name="down" />}
     </button>
     {open && !disabled && portalTarget && createPortal(<div ref={menu} className="clinic-select-menu" style={position}>
       {invalid && <p className="clinic-select-validation" role="alert">{rtl ? 'اختر قيمة من القائمة.' : 'Please select an option.'}</p>}

@@ -20,6 +20,8 @@ export async function login(values) {
     if(!staff)throw new AppError('credentials')
     const {password: previewPassword,...user}=staff
     void previewPassword
+    const {isAccountDeactivated}=await import('../../../shared/services/clinicDirectoryService')
+    if(isAccountDeactivated('clinic-al-noor',user.id))throw new AppError('deactivated')
     return {mode:'preview',expiresAt:Date.now()+(values.remember?7*24:8)*60*60*1000,user:{...user,clinicId:'clinic-al-noor'}}
   }
   if(values.password!==password)throw new AppError('credentials')

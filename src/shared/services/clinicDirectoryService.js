@@ -37,6 +37,13 @@ export async function getClinicDirectory() {
   if([PERMISSIONS.servicesRead,PERMISSIONS.doctorsRead,PERMISSIONS.specialtiesRead,PERMISSIONS.usersRead,PERMISSIONS.rolesRead].every(permission=>requirePermission(permission)))throw new AppError(getSessionSnapshot()?'forbidden':'unauthorized')
   return read()
 }
+// Sign-in runs before a session exists, so it reads the stored preview directory directly.
+export function isAccountDeactivated(clinicId,userId) {
+  try {
+    const data=JSON.parse(localStorage.getItem('clinic-directory-preview-v1:'+clinicId))
+    return data?.users?.find(user=>user.id===userId)?.isActive===false
+  } catch { return false }
+}
 // Self-service branch summary; it does not require staff-directory browsing permission.
 export async function getOwnBranchAccess() {
   const session=getSessionSnapshot()

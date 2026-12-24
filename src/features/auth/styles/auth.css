@@ -125,6 +125,9 @@
 .auth-remember input { appearance: none; display: grid; place-content: center; margin: 0; width: 18px; height: 18px; border-radius: 4px; border: 1px solid #b7c0cc; cursor: pointer; }
 .auth-remember input:checked { background: var(--auth-primary); border-color: var(--auth-primary); }
 .auth-remember input:checked::after { content: ''; display: block; width: 8px; height: 4px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) translateY(-1px); }
+.auth-access { margin: 0; text-align: center; }
+.auth-access-link { padding: 0; border: 0; background: transparent; color: var(--auth-primary); font: inherit; cursor: pointer; }
+.auth-access-link:hover { text-decoration: underline; }
 .auth-link { color: var(--auth-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .auth-primary, .auth-ghost {
   display: flex;

@@ -36,6 +36,21 @@ function readStoredSession() {
           item.user.permissions=[...new Set([...item.user.permissions,...grants])];item.patientsPermissionsVersion=1
           try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the preview session in memory. */ }
         }
+        if(item.user.role==='ClinicAdmin'&&!item.onlineBookingPermissionsVersion){
+          item.user.permissions=[...new Set([...item.user.permissions,PERMISSIONS.onlineBookingRead,PERMISSIONS.onlineBookingUpdate])]
+          item.onlineBookingPermissionsVersion=1
+          try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the migrated local preview in memory. */ }
+        }
+        if(item.user.role==='ClinicAdmin'&&!item.schedulingPermissionsVersion){
+          item.user.permissions=[...new Set([...item.user.permissions,PERMISSIONS.schedulingRead,PERMISSIONS.schedulingUpdate])]
+          item.schedulingPermissionsVersion=1
+          try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the migrated local preview in memory. */ }
+        }
+        if(item.user.role==='ClinicAdmin'&&!item.visitTypesPermissionsVersion){
+          item.user.permissions=[...new Set([...item.user.permissions,PERMISSIONS.visitTypesRead,PERMISSIONS.visitTypesUpdate])]
+          item.visitTypesPermissionsVersion=1
+          try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the migrated local preview in memory. */ }
+        }
         if(!item.notificationsPermissionsVersion){
           item.user.permissions=[...new Set([...item.user.permissions,PERMISSIONS.notificationsRead])];item.notificationsPermissionsVersion=1
           try{storage.setItem(key,JSON.stringify(item))}catch{ /* Keep the preview session in memory. */ }
